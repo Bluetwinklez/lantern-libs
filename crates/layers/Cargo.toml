@@ -1,0 +1,42 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-layers"
+description = "The Layers panel for Lantern apps over the app's layer tree: rows, thumbnails, blend and lock rows, the filter bar and the panel options."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+# Every test lives in the `it` integration binary, so `cargo test` builds the library once.
+test = false
+
+[lints]
+workspace = true
+
+# UI-only: egui and lantern-ui are plain dependencies, so there is no `ui` feature.
+[features]
+suite = ["screen-testing", "lantern-ui/suite"]
+default = []
+# The test kit and `mock` helpers.
+screen-testing = ["lantern-ui/testing"]
+
+[dependencies]
+lantern-behavior = { workspace = true }
+lantern-i18n = { workspace = true }
+lantern-keymap = { workspace = true }
+lantern-theme = { workspace = true }
+lantern-ui = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+egui = { workspace = true }
+serde_json = { workspace = true }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false
+required-features = ["suite"]

@@ -1,0 +1,52 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "story-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Renders a component's stories to PNG files, offscreen, linking only the crates its features name"
+autotests = false
+
+[[bin]]
+name = "story-render"
+path = "src/main.rs"
+test = false
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# One feature per domain crate whose stories can be rendered: each links that crate (through the viewer's feature of
+# the same name) and nothing else above the framework. `apps` links them all, like the gallery.
+apps = ["lantern-ui-gallery/apps"]
+automation = ["lantern-ui-gallery/automation"]
+browse = ["lantern-ui-gallery/browse"]
+color-ui = ["lantern-ui-gallery/color-ui"]
+draw = ["lantern-ui-gallery/draw"]
+imaging = ["lantern-ui-gallery/imaging"]
+layers = ["lantern-ui-gallery/layers"]
+menu = ["lantern-ui-gallery/menu"]
+pages = ["lantern-ui-gallery/pages"]
+print = ["lantern-ui-gallery/print"]
+review = ["lantern-ui-gallery/review"]
+table = ["lantern-ui-gallery/table"]
+text = ["lantern-ui-gallery/text"]
+theme-editor = ["lantern-ui-gallery/theme-editor"]
+theme-store = ["lantern-ui-gallery/theme-store"]
+timeline = ["lantern-ui-gallery/timeline"]
+dialogs = ["lantern-ui-gallery/dialogs"]
+font-manager = ["lantern-ui-gallery/font-manager"]
+update = ["lantern-ui-gallery/update"]
+
+[dependencies]
+# The same framework features as the gallery (the gallery's `suite` brings the snapshot renderer), so the framework
+# builds once for the gallery, the tests and this bin.
+lantern-behavior = { workspace = true }
+lantern-ui = { workspace = true, features = ["app", "testing"] }
+lantern-ui-gallery = { path = "../ui-gallery", default-features = false }
+egui = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png"] }

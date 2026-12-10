@@ -1,0 +1,10 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+config_version = 1
+
+[[exception]]
+name = "window-egui-dependency"
+kind = "dependency"
+rule = "graph/egui"
+path = "lantern-window->egui"
+reason = "native window code calls egui until the cut-over"
+expires = "cutover-3"

@@ -1,0 +1,29 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-develop"
+description = "The raw develop pipeline, CPU path: sensor data from lantern-raw (or a decoded linear image) and lantern-develop-model settings in, the rendered picture out."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-color = { workspace = true }
+lantern-color-transform = { workspace = true }
+lantern-crop-geom = { workspace = true }
+lantern-develop-model = { workspace = true }
+lantern-raw = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon = { workspace = true }
+
+[dev-dependencies]
+lantern-render-parity = { workspace = true }
+lantern-testkit = { workspace = true }
+proptest = { workspace = true }

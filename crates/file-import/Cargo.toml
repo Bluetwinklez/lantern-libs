@@ -1,0 +1,26 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-file-import"
+description = "Shared format registry and bounded neutral scene import dispatch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lantern-file-formats = { workspace = true }
+lantern-raster-codecs = { workspace = true }
+lantern-svg = { workspace = true }
+lantern-dxf = { workspace = true }
+lantern-pdfkit = { workspace = true, features = ["paths", "write", "raster"] }
+lantern-eps = { workspace = true, features = ["paths"] }
+kurbo = { workspace = true }
+thiserror = { workspace = true }
+lantern-geom = { workspace = true }
+
+[dev-dependencies]
+lantern-image-codecs = { workspace = true }
+
+[lints]
+workspace = true

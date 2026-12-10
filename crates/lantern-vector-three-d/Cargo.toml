@@ -1,0 +1,14 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-three-d"
+version = "0.18.0"
+edition.workspace = true
+license.workspace = true
+description = "Portable 3D effect geometry (revolve, extrude and bevel, inflate, rotate) and projected vector shading"
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-vector-geom = { path = "../lantern-vector-geom" }
+lantern-vector-pathops = { path = "../lantern-vector-pathops" }
