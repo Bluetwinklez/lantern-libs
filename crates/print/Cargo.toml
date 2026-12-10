@@ -35,7 +35,7 @@ egui = { workspace = true, optional = true }
 # Keep the public rgb re-export at main's GDI revision: a different Git rev gives
 # downstream GDI values a different Rust type identity even when the code is unchanged.
 # PDF loader updates below are independent of this public transport API.
-lantern-winprint-gdi = { git = "https://github.com/Bluetwinklez/lantern-winprint", rev = "d17343cb32dcb0a057e6633d639491b67287ae0a" }
+lantern-winprint-gdi = { git = "https://github.com/Bluetwinklez/lantern-winprint", rev = "fcaee93415d05007b60c4812f3019d765480c4e0" }
 # Says why the printer list is empty when lpstat can't run (e.g. a Flatpak without CUPS tools),
 # and why a job went on with the paper the request names while the driver reported only one side
 # of it (Bluetwinklez/lantern-libs#7230).

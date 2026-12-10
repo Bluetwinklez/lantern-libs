@@ -4689,7 +4689,7 @@ dependencies = [
 [[package]]
 name = "lantern-winprint-gdi"
 version = "0.1.0"
-source = "git+https://github.com/Bluetwinklez/lantern-winprint?rev=d17343cb32dcb0a057e6633d639491b67287ae0a#d17343cb32dcb0a057e6633d639491b67287ae0a"
+source = "git+https://github.com/Bluetwinklez/lantern-winprint?rev=fcaee93415d05007b60c4812f3019d765480c4e0#fcaee93415d05007b60c4812f3019d765480c4e0"
 dependencies = [
  "windows-sys 0.61.2",
 ]
