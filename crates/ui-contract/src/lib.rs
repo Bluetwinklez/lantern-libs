@@ -1,0 +1,32 @@
+// Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
+
+//! The base of the lantern UI library: runtime, style, fonts, primitives, the component contract, layout and the test
+//! kit (layers 2 to 4).
+//!
+//! The crates above it re-export these modules at their roots, so `crate::runtime::…` and `lantern_ui::contract::…`
+//! name the same items in every crate of the library.
+#![warn(missing_docs)]
+
+// The derives' output names the crate as `lantern_ui`, here as in every other crate.
+extern crate self as lantern_ui;
+
+pub use lantern_ui_macros::{registry, words};
+
+pub mod contract;
+pub mod fonts;
+pub mod layout;
+pub mod primitives;
+pub mod runtime;
+pub mod style;
+#[cfg(feature = "testing")]
+pub mod testing;
+
+pub use contract::install;
+pub use runtime::{InstallError, InstallSpec};
+
+#[doc(hidden)]
+pub mod __private {
+    pub use egui;
+    pub use inventory;
+}

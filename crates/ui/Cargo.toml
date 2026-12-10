@@ -1,0 +1,66 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Runtime, contract, components, patterns and shell of the lantern UI library, on egui"
+autotests = false
+
+[lib]
+# Every test lives in the `it` integration binary, so `cargo test` builds the library once.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "lantern-ui-contract/suite", "lantern-ui-widgets/suite", "lantern-ui-panels/suite", "lantern-ui-canvas/suite", "lantern-ui-patterns/suite", "lantern-ui-shell/suite"]
+default = []
+# `shell::app`: the eframe entry point.
+app = ["lantern-ui-shell/app"]
+# `lantern_ui::testing`: the fixture and suite runner, with every crate's test helpers.
+testing = [
+    "lantern-ui-contract/testing",
+    "lantern-ui-widgets/testing",
+    "lantern-ui-panels/testing",
+    "lantern-ui-canvas/testing",
+    "lantern-ui-patterns/testing",
+    "lantern-ui-shell/testing",
+]
+# `lantern_ui::testing::snapshot`: stories rendered to images offscreen (desktop only).
+snapshot = ["testing", "lantern-ui-contract/snapshot"]
+# Draw colour glyphs (COLR, sbix, CBDT), e.g. colour emoji.
+color_fonts = ["lantern-ui-contract/color_fonts"]
+# Find installed fonts for characters the app's faces lack (desktop only).
+system_fonts = ["lantern-ui-contract/system_fonts"]
+# `share`, `account`: the share dialog and the account menu (lantern-cloud-ui).
+share = ["lantern-cloud-ui/share"]
+# `cloud`: Open and Save against cloud storage (lantern-cloud-ui).
+cloud = ["share", "lantern-cloud-ui/cloud"]
+# `esign`: the request-signatures dialog (lantern-cloud-ui).
+esign = ["lantern-cloud-ui/esign"]
+
+[dependencies]
+lantern-ui-contract = { workspace = true }
+lantern-ui-widgets = { workspace = true }
+lantern-ui-panels = { workspace = true }
+lantern-ui-canvas = { workspace = true }
+lantern-ui-patterns = { workspace = true }
+lantern-ui-shell = { workspace = true }
+lantern-cloud-ui = { workspace = true }
+
+[dev-dependencies]
+lantern-ui = { path = ".", features = ["suite"] }
+lantern-behavior = { workspace = true }
+lantern-i18n = { workspace = true, features = ["collate"] }
+egui = { workspace = true }
+syn = { version = "2", features = ["full"] }
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false
