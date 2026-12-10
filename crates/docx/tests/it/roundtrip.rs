@@ -1469,7 +1469,7 @@ fn rotated_drawing_canvas_round_trips() {
     let mut xml = String::new();
     std::io::Read::read_to_string(&mut zip.by_name("word/document.xml").unwrap(), &mut xml).unwrap();
     assert!(
-        xml.contains(r#"<wpc:extLst><a:ext uri="urn:lantern-word:canvas-xfrm"><a:xfrm rot="1800000" flipH="1"/></a:ext></wpc:extLst></wpc:wpc>"#),
+        xml.contains(r#"<wpc:extLst><a:ext uri="urn:wordcraft:canvas-xfrm"><a:xfrm rot="1800000" flipH="1"/></a:ext></wpc:extLst></wpc:wpc>"#),
         "{xml}"
     );
     assert_eq!(xml.matches("<wpc:extLst>").count(), 1, "{xml}");

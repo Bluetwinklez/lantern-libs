@@ -625,7 +625,7 @@ impl CompositionWriter<'_, '_, '_> {
                             .with(pid::DATA_DEFINITION, weak(path::DATA_DEFS, dd))
                             .data_prop(pid::LENGTH, n.to_le_bytes().to_vec())
                             .with(pid::OPERATION, weak(path::OPERATION_DEFS, op))
-                            .with(pid::COMPONENT_USER_COMMENTS, Value::StrongVec(vec![tagged("Lantern Film Effect", &x.effect)]));
+                            .with(pid::COMPONENT_USER_COMMENTS, Value::StrongVec(vec![tagged("FilmCraft Effect", &x.effect)]));
                         if op == def::VIDEO_DISSOLVE {
                             *uses_varying = true;
                             let pts = [(0, 0), (1, 1)]
