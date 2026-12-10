@@ -34,7 +34,7 @@
 //! embedded audio as PCM) and markers.
 //!
 //! Private tags. Three tagged values are not in any register; they were first written by Lantern Film
-//! and keep their names so that existing files read back: `Lantern Film Effect` (a transition's
+//! and keep their names so that existing files read back: `FilmCraft Effect` (a transition's
 //! name), `Lantern Film Frame Size` and `Lantern Film Audio Sample Rate` (on the composition).
 
 mod ids;

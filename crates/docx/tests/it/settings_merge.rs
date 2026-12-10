@@ -143,7 +143,7 @@ fn changed_zoom_survives_merged_settings_and_reads_back_as_page_width() {
     let updated_zoom = r#"<w:zoom w:val="bestFit" w:percent="145"/>"#;
     for original in [SETTINGS.to_string(), SETTINGS.replace(old_zoom, "")] {
         let mut doc = lantern_docx::read(&with_settings(&original)).unwrap();
-        assert!(doc.passthrough.contains_key("lantern-word:settings.orig"));
+        assert!(doc.passthrough.contains_key("wordcraft:settings.orig"));
         doc.settings.zoom = Some(lantern_wordmodel::Zoom { percent: 145, fit: Some(lantern_wordmodel::ZoomFit::PageWidth) });
         let bytes = lantern_docx::write(&doc).unwrap();
         let settings = text(&unzip(&bytes), "word/settings.xml");
@@ -172,7 +172,7 @@ fn changed_zoom_survives_merged_settings_and_reads_back_as_page_width() {
 fn settings_written_by_lantern_word_keep_no_original() {
     let doc = lantern_wordmodel::Document::new();
     let back = lantern_docx::read(&lantern_docx::write(&doc).unwrap()).unwrap();
-    assert!(!back.passthrough.contains_key("lantern-word:settings.orig"), "{:?}", back.passthrough.keys());
+    assert!(!back.passthrough.contains_key("wordcraft:settings.orig"), "{:?}", back.passthrough.keys());
     assert_eq!(text(&save(&back), "word/settings.xml"), text(&save(&doc), "word/settings.xml"));
 }
 
@@ -210,7 +210,7 @@ fn do_not_track_moves_round_trips() {
 fn cleared_compatibility_mode_removes_it_from_merged_settings() {
     let mut doc = lantern_docx::read(&with_settings(SETTINGS)).unwrap();
     assert_eq!(doc.settings.compat_mode, Some(15));
-    assert!(doc.passthrough.contains_key("lantern-word:settings.orig"));
+    assert!(doc.passthrough.contains_key("wordcraft:settings.orig"));
 
     // Case 1: compat_mode is set to None, and no other compat switch is enabled.
     doc.settings.compat_mode = None;
