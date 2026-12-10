@@ -1,9 +1,9 @@
 // Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
-//! Lantern Vector `.lantern-vector` documents: one JSON object, gzip-compressed when saved with Use
+//! Lantern Vector `.vectorcraft` documents: one JSON object, gzip-compressed when saved with Use
 //! Compression:
 //!
 //! ```text
-//! { "format": "lantern-vector", "version": 4, "generator": "Lantern Vector 0.1.0",
+//! { "format": "vectorcraft", "version": 4, "generator": "Lantern Vector 0.1.0",
 //!   "preview": { "mime": "image/png", "data": "<base64>" },
 //!   "pdf": { "mime": "application/pdf", "blob": [offset, length] },
 //!   "document": { "artboards": [...], "layers": [...], ... }, ... }
@@ -801,7 +801,7 @@ mod tests {
             r#"null"#,
         ];
         for shape in shapes {
-            let json = format!(r#"{{"format":"lantern-vector","version":4,"generator":{shape},"preview":{shape},"pdf":{shape},"document":0}}"#);
+            let json = format!(r#"{{"format":"vectorcraft","version":4,"generator":{shape},"preview":{shape},"pdf":{shape},"document":0}}"#);
             let file = lantern_lantern_vector_format::File::<IgnoredAny>::read(json.as_bytes()).unwrap();
             let stamp: Stamp<true, true, true> = crate::parse(json.as_bytes(), &crate::Budget::new(&crate::Limits::default())).unwrap();
             assert_eq!((&stamp.generator, &stamp.preview, &stamp.pdf), (&file.generator, &file.preview, &file.pdf), "{shape}");

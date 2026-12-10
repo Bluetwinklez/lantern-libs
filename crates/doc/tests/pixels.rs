@@ -367,7 +367,7 @@ fn every_truncation_and_flipped_byte_is_an_error_not_a_panic() {
 fn other_files_are_refused() {
     assert_eq!(pcraft_layer_rgba(b"%PDF-1.7", &[0], &Limits::default()), Err(Error::Unrecognized));
     let vc = common::lantern_vector_json(4, "");
-    assert!(matches!(pcraft_layer_rgba(vc.as_bytes(), &[0], &Limits::default()), Err(Error::Unsupported(m)) if m.contains(".lantern-vector")));
+    assert!(matches!(pcraft_layer_rgba(vc.as_bytes(), &[0], &Limits::default()), Err(Error::Unsupported(m)) if m.contains(".vectorcraft")));
 }
 
 #[test]

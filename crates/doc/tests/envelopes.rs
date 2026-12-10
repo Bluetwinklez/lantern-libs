@@ -140,7 +140,7 @@ fn a_newer_file_with_another_format_s_version_member_is_too_new() {
     let manifest = r#"{"format_version":2,"version":1,"schema":1,"generator":"lantern-photo-format 9","document":"elsewhere"}"#;
     let pc = zip(&[store("manifest.json", manifest.as_bytes())]);
     // A repeated `format` makes the stamp unreadable; the version still decides.
-    let vc = lantern_vector_json(5, r#""schema":1,"format":"lantern-vector""#);
+    let vc = lantern_vector_json(5, r#""schema":1,"format":"vectorcraft""#);
     for (bytes, kind, version) in [(pc, Kind::LanternPhoto, 2), (vc.into_bytes(), Kind::LanternVector, 5)] {
         let refused = Error::TooNew { kind, version, supported: kind.supported_version() };
         assert_eq!(renditions(&bytes, &limits()), Err(refused.clone()), "{kind:?}");
@@ -208,8 +208,8 @@ fn a_lantern_vector_member_without_a_mime_type_is_skipped() {
 
 #[test]
 fn a_format_member_inside_another_member_is_not_lantern_vector() {
-    let nested = br#"{"meta":{"format":"lantern-vector"},"version":4}"#;
+    let nested = br#"{"meta":{"format":"vectorcraft"},"version":4}"#;
     assert_eq!(sniff(nested), None);
-    let second = br#"{"version":4,"format":"lantern-vector","document":{}}"#;
+    let second = br#"{"version":4,"format":"vectorcraft","document":{}}"#;
     assert_eq!(sniff(second), Some(Kind::LanternVector));
 }

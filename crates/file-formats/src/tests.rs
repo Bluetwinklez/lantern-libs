@@ -134,3 +134,13 @@ fn registered_mime_and_preferred_extensions_remain_distinct() {
     assert_eq!(Format::TaggedText.preferred_extension(), None);
     assert_eq!(super::from_extension("not-a-format"), None);
 }
+
+#[test]
+fn native_saved_file_identifiers_keep_the_upstream_spelling() {
+    assert_eq!(Format::LanternDesign.preferred_extension(), Some("designcraft"));
+    assert_eq!(super::from_extension("designcraft"), Some(Format::LanternDesign));
+    assert_eq!(Format::LanternDesign.mime_type(), Some("application/vnd.designcraft+zip"));
+    assert_eq!(Format::Pcraft.preferred_extension(), Some("pcraft"));
+    assert_eq!(super::from_extension("pcraft"), Some(Format::Pcraft));
+    assert_eq!(Format::Pcraft.mime_type(), Some("application/vnd.photocraft+zip"));
+}

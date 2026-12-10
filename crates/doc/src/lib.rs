@@ -1,7 +1,7 @@
 // Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 //! Read-only access to the Lantern apps' native documents, without the apps: Lantern Photo
-//! `.pcraft`, Lantern Vector `.lantern-vector` (and `.drawcraft`) and Lantern Effect `.ecproj`.
+//! `.pcraft`, Lantern Vector `.vectorcraft` (and `.drawcraft`) and Lantern Effect `.ecproj`.
 //!
 //! - [`sniff`] tells which app wrote a file, from its first bytes.
 //! - [`info`] reads the format version and the writer the file names.
@@ -23,7 +23,7 @@
 //! anything is allocated for it, and every decompressed byte is counted against them.
 //!
 //! ```
-//! let file = br#"{"format":"lantern-vector","version":4,"generator":"Lantern Vector 0.1.0","document":{"artboards":[],"layers":[]}}"#;
+//! let file = br#"{"format":"vectorcraft","version":4,"generator":"Lantern Vector 0.1.0","document":{"artboards":[],"layers":[]}}"#;
 //! assert_eq!(lantern_doc::sniff(file), Some(lantern_doc::Kind::Lantern Vector));
 //! let info = lantern_doc::info(file, &lantern_doc::Limits::default()).unwrap();
 //! assert_eq!(info.version, 4);
@@ -55,7 +55,7 @@ use serde::de::{self, DeserializeOwned, DeserializeSeed, Deserializer, MapAccess
 pub enum Kind {
     /// A Lantern Photo `.pcraft` bundle (a ZIP archive).
     LanternPhoto,
-    /// A Lantern Vector `.lantern-vector` document (JSON, plain or gzip), or one saved under the
+    /// A Lantern Vector `.vectorcraft` document (JSON, plain or gzip), or one saved under the
     /// earlier name `.drawcraft`.
     LanternVector,
     /// An Lantern Effect `.ecproj` project (JSON).
@@ -67,7 +67,7 @@ impl Kind {
     pub fn extension(self) -> &'static str {
         match self {
             Kind::LanternPhoto => "pcraft",
-            Kind::LanternVector => "lantern-vector",
+            Kind::LanternVector => "vectorcraft",
             Kind::LanternEffect => "ecproj",
         }
     }
@@ -333,7 +333,7 @@ fn read_info(bytes: &[u8], budget: &mut Budget) -> Result<Info, Error> {
 }
 
 /// The previews and the PDF the document carries, the thumbnail first. A
-/// `.lantern-vector` file has a `preview` only when saved with one and a `pdf` only when saved with
+/// `.vectorcraft` file has a `preview` only when saved with one and a `pdf` only when saved with
 /// Create PDF-Compatible File; a `.pcraft` bundle has the `thumbnail` and flattened composite its
 /// manifest names; an `.ecproj` project has none.
 pub fn renditions(bytes: &[u8], limits: &Limits) -> Result<Vec<Rendition>, Error> {

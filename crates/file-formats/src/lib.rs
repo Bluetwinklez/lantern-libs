@@ -219,7 +219,7 @@ impl Format {
             ],
             Self::Pcraft => &["pcraft"],
             Self::Idml => &["idml"],
-            Self::LanternDesign => &["lantern-design", "dcdoc"],
+            Self::LanternDesign => &["designcraft", "dcdoc"],
             Self::LanternDesignJson => &[],
             Self::Indd => &["indd", "indt"],
             Self::Docx => &["docx"],
@@ -284,9 +284,9 @@ impl Format {
             Self::Xcf => "image/x-xcf",
             Self::Pdn => "application/x-paint.net",
             Self::Raw => "image/x-camera-raw",
-            Self::Pcraft => "application/vnd.lantern-photo+zip",
+            Self::Pcraft => "application/vnd.photocraft+zip",
             Self::Idml => "application/vnd.adobe.indesign-idml-package",
-            Self::LanternDesign => "application/vnd.lantern-design+zip",
+            Self::LanternDesign => "application/vnd.designcraft+zip",
             Self::LanternDesignJson => "application/json",
             Self::Indd => "application/x-indesign",
             Self::Docx => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -441,7 +441,7 @@ pub fn detect(name: &str, bytes: &[u8]) -> Option<Format> {
     if lantern_idml::is_idml(bytes) {
         return Some(Format::Idml);
     }
-    if lantern_zip::stored_mimetype(bytes) == Some(b"application/vnd.lantern-design+zip") || lantern_design_zip_has_document(bytes) {
+    if lantern_zip::stored_mimetype(bytes) == Some(b"application/vnd.designcraft+zip") || lantern_design_zip_has_document(bytes) {
         return Some(Format::LanternDesign);
     }
     if is_lantern_design_json(bytes) {

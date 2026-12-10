@@ -406,7 +406,7 @@ proptest! {
 
     #[test]
     fn arbitrary_bytes_behind_each_magic_never_panic(prefix in 0usize..4, rest in proptest::collection::vec(any::<u8>(), 0..512)) {
-        let heads: [&[u8]; 4] = [b"PK\x03\x04", &[0x1f, 0x8b, 8, 0], br#"{"format":"lantern-vector","#, br#"{"savedBy":"1","schema":"#];
+        let heads: [&[u8]; 4] = [b"PK\x03\x04", &[0x1f, 0x8b, 8, 0], br#"{"format":"vectorcraft","#, br#"{"savedBy":"1","schema":"#];
         let mut bytes = heads[prefix].to_vec();
         bytes.extend(rest);
         exercise(&bytes, &small());

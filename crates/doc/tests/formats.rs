@@ -149,7 +149,7 @@ fn sniff_tells_the_three_formats() {
     let vc = lantern_vector_json(4, "");
     assert_eq!(sniff(vc.as_bytes()), Some(Kind::LanternVector));
     assert_eq!(sniff(&gzip(vc.as_bytes())), Some(Kind::LanternVector));
-    let legacy = vc.replacen("\"lantern-vector\"", "\"drawcraft\"", 1);
+    let legacy = vc.replacen("\"vectorcraft\"", "\"drawcraft\"", 1);
     assert_eq!(sniff(legacy.as_bytes()), Some(Kind::LanternVector));
     // A gzip stream cut short still shows its start.
     let gz = gzip(vc.as_bytes());
@@ -178,9 +178,9 @@ fn sniff_refuses_other_files() {
         ("a ZIP without a manifest", &plain_zip),
         ("a manifest past the head", behind.get(..100).unwrap()),
         ("other JSON", br#"{"name":"x","items":[],"schema":"y"}"#),
-        ("JSON naming the format in a value", br#"{"title":"lantern-vector"}"#),
-        ("another format", br#"{"format":"lantern-vectorx","version":4}"#),
-        ("a JSON array", br#"["lantern-vector"]"#),
+        ("JSON naming the format in a value", br#"{"title":"vectorcraft"}"#),
+        ("another format", br#"{"format":"vectorcraftx","version":4}"#),
+        ("a JSON array", br#"["vectorcraft"]"#),
         ("savedBy without schema", br#"{"savedBy":"1.0","items":{}}"#),
         ("savedBy with schema only in a nested object", br#"{"savedBy":"1.0","metadata":{"schema":1}}"#),
         ("savedBy with schema only in a value", br#"{"savedBy":"1.0","note":"\"schema\""}"#),
@@ -611,6 +611,6 @@ fn an_ecproj_comp_without_a_duration_has_no_timing() {
 fn kinds_name_their_extension_and_version() {
     assert_eq!(
         [Kind::LanternPhoto, Kind::LanternVector, Kind::LanternEffect].map(|k| (k.extension(), k.supported_version())),
-        [("pcraft", 1), ("lantern-vector", 4), ("ecproj", 2)]
+        [("pcraft", 1), ("vectorcraft", 4), ("ecproj", 2)]
     );
 }

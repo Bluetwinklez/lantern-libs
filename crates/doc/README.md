@@ -1,6 +1,6 @@
 # lantern-doc
 
-Reads Lantern Photo `.pcraft`, Lantern Vector `.lantern-vector` and Lantern Effect `.ecproj` documents
+Reads Lantern Photo `.pcraft`, Lantern Vector `.vectorcraft` and Lantern Effect `.ecproj` documents
 without the apps: which app wrote a file, its format version, the previews and PDF it carries,
 and its pages and layers. It takes bytes and returns plain data. It does not open files, render
 or composite. No `unsafe`, no panics on malformed input, and it builds for
@@ -93,10 +93,10 @@ Lantern Photo layer pixel decoding are separate operations.
 
 ## What each format gives
 
-| | `.lantern-vector` | `.pcraft` | `.ecproj` |
+| | `.vectorcraft` | `.pcraft` | `.ecproj` |
 |---|---|---|---|
 | Container | JSON, plain or gzip; since version 4, large members after the JSON (`\n\0VCBLOBS\0`) | ZIP of STORE or DEFLATE entries | JSON |
-| Version read | `version` up to 4 (`"format": "lantern-vector"` or `"drawcraft"`) | `format_version` 1 | `schema` up to 2 |
+| Version read | `version` up to 4 (`"format": "vectorcraft"` or `"drawcraft"`) | `format_version` 1 | `schema` up to 2 |
 | Writer | `generator` | `generator` | `savedBy` |
 | Renditions | `preview` (Thumbnail) and `pdf` (Pdf), when the file was saved with them | the `thumbnail` and flattened composite the manifest names | none |
 | Pages | artboards, in points | none | compositions by item id, in pixels, with frame rate and duration |
@@ -202,7 +202,7 @@ A Lantern Photo manifest with more than 4,194,304 JSON items
 (`lantern_pcraft_format::MAX_MANIFEST_ITEMS`) is refused with `Error::LimitExceeded`, as Lantern Photo
 reads it.
 
-On a compressed `.lantern-vector` file, `info` and `outline` read the JSON from the decompressed
+On a compressed `.vectorcraft` file, `info` and `outline` read the JSON from the decompressed
 stream. The reader decodes chunks of up to 64 KiB, so the chunk holding the end of the JSON may also hold
 data after its marker. `renditions` checks each member's size against `max_entry` and the last
 member's ending offset plus duplicate-copy sizes against the remaining `max_total` budget before

@@ -147,7 +147,7 @@ pub fn lantern_vector_json(version: u32, members: &str) -> String {
                   {"id":2,"name":"Notes","visible":false,"opacity":0.5,"blend":"Multiply","kind":{"type":"layer","color":{"Preset":1},"template":false,"printable":false,"children":[]}}],
         "next_id":5}"#;
     let sep = if members.is_empty() { "" } else { "," };
-    format!(r#"{{"format":"lantern-vector","version":{version},"generator":"Lantern Vector 0.1.0"{sep}{members},"document":{document},"images":{{}}}}"#)
+    format!(r#"{{"format":"vectorcraft","version":{version},"generator":"Lantern Vector 0.1.0"{sep}{members},"document":{document},"images":{{}}}}"#)
 }
 
 /// A Lantern Photo layer as the manifest writes it.

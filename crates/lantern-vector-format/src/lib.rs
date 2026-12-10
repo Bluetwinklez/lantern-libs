@@ -2,14 +2,14 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 #![forbid(unsafe_code)]
 
-//! The envelope of Lantern Vector's `.lantern-vector` file, shared by Lantern Vector and by the apps that
+//! The envelope of Lantern Vector's `.vectorcraft` file, shared by Lantern Vector and by the apps that
 //! read its files. The document is a type parameter: Lantern Vector supplies its own document type,
 //! and a reader that needs only the envelope uses [`serde::de::IgnoredAny`].
 //!
-//! A `.lantern-vector` file is UTF-8 JSON, gzip-compressed when saved with Use Compression:
+//! A `.vectorcraft` file is UTF-8 JSON, gzip-compressed when saved with Use Compression:
 //!
 //! ```text
-//! { "format": "lantern-vector", "version": 4, "generator": "Lantern Vector 0.17.0",
+//! { "format": "vectorcraft", "version": 4, "generator": "Lantern Vector 0.17.0",
 //!   "preview": { "mime": "image/png", "data": "<base64>" },
 //!   "profiles": { "<profile name>": { "mime": "application/vnd.iccprofile", "blob": [0, 9000] } },
 //!   "pdf": { "mime": "application/pdf", "blob": [9000, 52000] },
@@ -118,7 +118,7 @@ pub enum ReadError {
 ///
 /// ```compile_fail
 /// let _ = lantern_lantern_vector_format::File {
-///     format: "lantern-vector".into(), version: 4, generator: None, preview: None,
+///     format: "vectorcraft".into(), version: 4, generator: None, preview: None,
 ///     profiles: Default::default(), pdf: None, document: 0, images: Default::default(),
 /// };
 /// ```
@@ -342,7 +342,7 @@ pub fn check(format: &str, version: u32) -> Result<(), Error> {
 ///
 /// ```compile_fail
 /// let _ = lantern_lantern_vector_format::Contents {
-///     format: "lantern-vector".into(), version: 4, document: 0,
+///     format: "vectorcraft".into(), version: 4, document: 0,
 ///     images: Default::default(), profiles: Default::default(),
 /// };
 /// ```
@@ -568,8 +568,8 @@ pub fn is_compressed(bytes: &[u8]) -> bool {
     bytes.starts_with(&[0x1f, 0x8b])
 }
 
-/// Does `head`, the first bytes of a file (compressed or not), start a `.lantern-vector` file? It
-/// must hold a JSON object whose top-level `format` member is `"lantern-vector"` or `"drawcraft"`
+/// Does `head`, the first bytes of a file (compressed or not), start a `.vectorcraft` file? It
+/// must hold a JSON object whose top-level `format` member is `"vectorcraft"` or `"drawcraft"`
 /// within the first 256 bytes after decompression. Lantern Vector writes `format` first.
 pub fn sniff(head: &[u8]) -> bool {
     const HEAD: usize = 256;
