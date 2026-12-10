@@ -1,0 +1,19 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-lantern-design-format"
+description = "Versioned Lantern Design document JSON codec and legacy migrations over lantern-document-bundle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-document-bundle = { workspace = true }
+lantern-eps = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

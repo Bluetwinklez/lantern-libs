@@ -1,0 +1,50 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-ui-panels"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Sections, dialogs, docking and rails of the lantern UI library"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "lantern-ui-widgets/suite"]
+default = []
+# `lantern_ui::testing` with `testing::internals`.
+testing = ["lantern-ui-widgets/testing"]
+
+[dependencies]
+lantern-ui-widgets = { workspace = true }
+lantern-behavior = { workspace = true }
+lantern-keymap = { workspace = true, features = ["egui"] }
+lantern-theme = { workspace = true }
+lantern-ui-macros = { workspace = true }
+egui = { workspace = true }
+lantern-host = { workspace = true }
+# `dialog::UnsavedChangesDialog` answers a `lantern_quit` close.
+lantern-quit = { workspace = true }
+lantern-i18n = { workspace = true, features = ["collate"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+lantern-ui-panels = { path = ".", features = ["suite"] }
+lantern-behavior = { workspace = true }
+lantern-keymap = { workspace = true, features = ["egui"] }
+lantern-theme = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

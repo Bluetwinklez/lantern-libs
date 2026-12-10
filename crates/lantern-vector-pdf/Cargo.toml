@@ -1,0 +1,44 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-pdf"
+version = "0.18.0"
+edition.workspace = true
+license.workspace = true
+description = "Lantern Vector PDF export and import"
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-vector-geom = { path = "../lantern-vector-geom" }
+lantern-vector-doc = { path = "../lantern-vector-doc" }
+lantern-vector-effects = { path = "../lantern-vector-effects" }
+lantern-vector-brush = { path = "../lantern-vector-brush" }
+lantern-vector-color = { path = "../lantern-vector-color" }
+lantern-vector-text = { path = "../lantern-vector-text", default-features = false }
+skrifa = { version = "0.47" }
+kurbo = { version = "0.13", features = ["serde"] }
+thiserror = { version = "2" }
+flate2 = { version = "1", default-features = false, features = ["rust_backend", "zlib-rs"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "tiff", "bmp", "tga"] }
+# CMYK JPEGs (the image crate writes RGB and grey ones only).
+jpeg-encoder = { version = "0.6", default-features = false, features = ["std"] }
+lantern-pdfkit = { path = "../pdf", default-features = false, features = ["interpret", "write"] }
+log = { version = "0.4" }
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+smallvec = "1"
+weezl = "0.2"
+serde = { version = "1", features = ["derive", "rc"] }
+# The XMP packet that File Info is read from (file_info.rs); the version usvg already uses.
+roxmltree = "0.21"
+# PDF security (encrypt.rs): pure Rust, MIT OR Apache-2.0, builds for wasm.
+aes = "0.8"
+md-5 = { version = "0.10", default-features = false }
+sha2 = { version = "0.10", default-features = false }
+# The seed of the file key, salts and IVs (encrypt.rs).
+getrandom = "0.4"
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+# The browser's crypto.getRandomValues.
+getrandom = { version = "0.4", features = ["wasm_js"] }
+

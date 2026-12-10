@@ -1,0 +1,35 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-eps"
+version = "0.18.0"
+edition.workspace = true
+license.workspace = true
+description = "Lantern Vector Encapsulated PostScript: a hand-written EPS writer (PostScript Level 2 and 3) with TIFF previews"
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-vector-geom = { path = "../lantern-vector-geom" }
+lantern-vector-color = { path = "../lantern-vector-color" }
+lantern-vector-doc = { path = "../lantern-vector-doc" }
+lantern-vector-effects = { path = "../lantern-vector-effects" }
+lantern-vector-brush = { path = "../lantern-vector-brush" }
+lantern-vector-text = { path = "../lantern-vector-text", default-features = false }
+# Windows metafile previews, opened when a file's PostScript can't be read.
+lantern-vector-metafile = { path = "../lantern-vector-metafile" }
+# Non-native art in Illustrator editing data (a placed PDF's content, kept as a PDF).
+lantern-vector-pdf = { path = "../lantern-vector-pdf" }
+# The TIFF writer (previews) and PackBits, shared with raster export.
+lantern-vector-render = { path = "../lantern-vector-render" }
+kurbo = { version = "0.13", features = ["serde"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "tiff", "bmp", "tga"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
+# Images read through `CCITTFaxDecode`.
+hayro-ccitt = { version = "0.3" }
+# Live effects' params, as the art styles that name them give them.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+# Substring search for PostScript `search`.
+memchr = { version = "2" }
+
