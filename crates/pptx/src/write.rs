@@ -956,7 +956,7 @@ fn modern_comment(
     let author = authors.get(ai).map(|(n, _, _)| n.clone()).unwrap_or_default();
     let dt = if valid_date(&c.date) { c.date.clone() } else { "2024-01-01T00:00:00.000".into() };
     let mut a = A::new()
-        .a("id", lantern_drawingml::table::styles::guid(&format!("lantern-deck-comment:{part}:{ti}")))
+        .a("id", lantern_drawingml::table::styles::guid(&format!("deckcraft-comment:{part}:{ti}")))
         .a("authorId", author_guid(&author))
         .a("created", dt);
     if c.resolved {
@@ -973,7 +973,7 @@ fn modern_comment(
             let r_author = authors.get(ri_ai).map(|(n, _, _)| n.clone()).unwrap_or_default();
             let rdt = if valid_date(&r.date) { r.date.clone() } else { "2024-01-01T00:00:00.000".into() };
             let mut ra = A::new()
-                .a("id", lantern_drawingml::table::styles::guid(&format!("lantern-deck-comment:{part}:{ti}:{ri}")))
+                .a("id", lantern_drawingml::table::styles::guid(&format!("deckcraft-comment:{part}:{ti}:{ri}")))
                 .a("authorId", author_guid(&r_author))
                 .a("created", rdt);
             if r.resolved {
@@ -1007,7 +1007,7 @@ fn tx_body(w: &mut Writer, text: &str) {
 /// The modern author id for a name: the same GUID the authors part writes. The `lantern-deck-`
 /// seeds here and on comment ids are part of the format: files written earlier carry them.
 fn author_guid(name: &str) -> String {
-    lantern_drawingml::table::styles::guid(&format!("lantern-deck-comment-author:{name}"))
+    lantern_drawingml::table::styles::guid(&format!("deckcraft-comment-author:{name}"))
 }
 
 /// The slide's extension list, plus the modern-comments anchor when the slide has a threaded
