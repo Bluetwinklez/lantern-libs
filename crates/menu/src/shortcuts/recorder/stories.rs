@@ -1,0 +1,17 @@
+// Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+//! Stories of the chord recorder.
+
+use super::ChordRecorder;
+use lantern_ui::contract::{Props as _, Show as _};
+use lantern_ui::testing::{Drive, StoryData, StoryOutput, story};
+use egui::Ui;
+
+#[story(ChordRecorder, covers = [Default], drive = Drive::Never)]
+fn chord_recorder(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {
+    ChordRecorder::new("Shortcut", false, "Cmd+K").id_salt("recorder").show(ui).response.into()
+}
+
+#[story(ChordRecorder, covers = [Default], drive = Drive::Never)]
+fn chord_recorder_recording(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {
+    ChordRecorder::new("Shortcut", true, "press keys").id_salt("recording").show(ui).response.into()
+}

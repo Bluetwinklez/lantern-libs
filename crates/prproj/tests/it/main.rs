@@ -1,0 +1,8 @@
+// Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+//! lantern-prproj integration tests: `import` through the public API.
+//!
+//! Fixtures are original synthetic documents written for these tests, not project data.
+
+mod hostile;
+mod mapping;
+mod support;

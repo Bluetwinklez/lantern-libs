@@ -1,0 +1,14 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-xfdf"
+description = "Bounded XFDF field-value reader and annotation/FDF grammar without PDF or form policy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+[lints]
+workspace = true
+[dependencies]
+lantern-xml = { workspace = true }
+thiserror = { workspace = true }

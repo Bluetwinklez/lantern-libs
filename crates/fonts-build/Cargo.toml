@@ -1,0 +1,25 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+autotests = false
+name = "lantern-fonts-build"
+description = "Embeds the optional lantern-fonts faces from an app's build.rs, plus the EmbeddedFace type the generated table uses."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+# Cut the `role ui` faces to the catalogs' characters (`Embed::subset_to`). Enable it only in an
+# app's `[build-dependencies]`, so the subsetter stays out of the app itself.
+subset = ["dep:lantern-font-subset", "dep:blake3"]
+
+[dependencies]
+blake3 = { version = "1.8", optional = true }
+lantern-font-subset = { workspace = true, optional = true }
+
+[dev-dependencies]
+lantern-fonts-build-consumer = { path = "tests/consumer" }
+
+[lints]
+workspace = true

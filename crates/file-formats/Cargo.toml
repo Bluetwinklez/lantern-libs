@@ -1,0 +1,49 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-file-formats"
+description = "Shared bounded file signature and extension resolution for Lantern applications"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lantern-eps = { workspace = true }
+lantern-image-codecs = { workspace = true, optional = true }
+lantern-raw = { workspace = true, optional = true }
+lantern-ora = { workspace = true, optional = true }
+lantern-kra = { workspace = true, optional = true }
+lantern-pcraft-bundle = { workspace = true, optional = true }
+lantern-idml = { workspace = true }
+lantern-svg = { workspace = true }
+lantern-zip = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+default = []
+# These flags report which shared parser/codec families a client builds. The application still
+# selects the corresponding shared crates in its dependency graph.
+raster-codecs = ["dep:lantern-image-codecs"]
+heif = ["raster-codecs", "lantern-image-codecs/heif"]
+avif = ["raster-codecs", "lantern-image-codecs/avif"]
+jp2 = ["raster-codecs", "lantern-image-codecs/jp2"]
+pdf = []
+svg = []
+ora = ["dep:lantern-ora"]
+kra = ["dep:lantern-kra"]
+xcf = []
+pdn = []
+raw = ["dep:lantern-raw"]
+psd = []
+affinity = []
+pcraft = ["dep:lantern-pcraft-bundle"]
+ase = []
+office = []
+lantern-design = []
+stencilcraft = []
+plotter = []
+
+[lints]
+workspace = true

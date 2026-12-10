@@ -1,0 +1,46 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-review"
+description = "Review for Lantern apps: comments and threads, annotations, signatures, version history and revisions; presence, voting, chat and join over the app's own transport."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# screen tests in tests/it.
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "lantern-ui/suite"]
+default = []
+# The review widgets (`lantern_review::ui`).
+ui = ["dep:lantern-keymap", "dep:lantern-pages", "lantern-pages/ui", "dep:lantern-ui", "dep:lantern-host", "dep:lantern-theme", "dep:egui"]
+# The stories and the integration tests (`tests/it`).
+screen-testing = ["ui", "lantern-ui/testing", "lantern-pages/screen-testing"]
+
+[dependencies]
+# Saved signature images are stored as base64 PNG text.
+base64 = "0.23"
+lantern-behavior = { workspace = true }
+lantern-host = { workspace = true, optional = true, features = ["ui"] }
+lantern-i18n = { workspace = true }
+lantern-keymap = { workspace = true, optional = true }
+lantern-pages = { workspace = true, optional = true }
+lantern-theme = { workspace = true, optional = true }
+lantern-ui = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+kurbo = { workspace = true, features = ["serde"] }
+serde = { workspace = true }
+
+[dev-dependencies]
+lantern-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+serde_json = { workspace = true }

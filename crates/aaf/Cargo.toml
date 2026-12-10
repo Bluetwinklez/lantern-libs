@@ -1,0 +1,23 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-aaf"
+description = "Clean-room AAF (Edit Protocol, structured storage) and OMF Interchange 2.0 (Bento) readers and writers over one mob-style composition model, with embedded PCM essence."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-cfb = { workspace = true }
+lantern-timeline = { workspace = true }
+# WAV and AIFF around embedded PCM essence: the one WAV/AIFF implementation, not a second one here.
+lantern-audio = { workspace = true, features = ["decode-native", "pcm-encode"] }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+lantern-media = { workspace = true, features = ["mxf"] }
+tempfile = "3"
