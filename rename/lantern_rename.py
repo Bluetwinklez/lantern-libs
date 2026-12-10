@@ -36,7 +36,7 @@ KEEP_NAMES = re.compile(r"^(LICEN[SC]E|NOTICE|COPYING|COPYRIGHT|ATTRIBUTION|OFL|
                         r"(?![A-Za-z])(?![^/]*\.(?:rs|py|js|ts|sh|ps1)$)", re.I)
 KEEP_DIRS = {"licenses", "licences", "contributors", ".git", "target"}
 # Lines that carry a copyright statement are left as they are.
-COPYRIGHT_LINE = re.compile(r"copyright\s*(\(c\)|©|\d{4})|©\s*\d{4}|\(c\)\s*\d{4}", re.I)
+COPYRIGHT_LINE = re.compile(r'copyright\b|\u00a9|\(c\)\s*\d{4}', re.I)
 BINARY_SUFFIXES = {
     ".pdf", ".p12", ".pfx", ".pfb", ".ttf", ".otf", ".ttc", ".woff", ".woff2", ".icc", ".icm",
     ".icns", ".ico", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".tif", ".tiff", ".bmp", ".zip",
@@ -50,6 +50,7 @@ PROTECTED = [
     r"PdfCraftImageCrop",
     r"%PdfCraft(?![A-Za-z])",
     r"pdfcraft:keys",
+    r"xmlns:pdfcraft",
     r"https://github\.com/storytold/pdfcraft#xfdf",
     r"PrintCraft (?:Test|Tests)(?![A-Za-z])",
 ]
@@ -83,6 +84,7 @@ def url_rules():
         (r"storytold/winit", f"{OWNER}/lantern-winit"),
         (r"storytold/winprint\.rs", f"{OWNER}/lantern-winprint"),
         (r"storytold/harfbuzz", f"{OWNER}/lantern-harfbuzz"),
+        (r"storytold/acadrust", f"{OWNER}/lantern-acadrust"),
         (r"storytold/indd-utils", f"{OWNER}/lantern-indd-utils"),
         (r"storytold/craft-launcher", f"{OWNER}/lantern"),
         (r"storytold/artcraft(?![A-Za-z-])", f"{OWNER}/lantern"),
@@ -139,9 +141,13 @@ def rename_apps(text, code):
         if token.isupper():
             return f["upper"]
         if token.islower():
+            if text.endswith("CARGO_BIN_EXE_", 0, s):
+                return f["kebab"]  # cargo names these after the binary, hyphens and all
             if code or before == "_" or after == "_" or text.startswith("::", e):
                 return f["snake"]
             return f["kebab"]
+        if text.endswith("-Namespace ", 0, s):
+            return f["camel"]  # a .NET namespace in a PowerShell script
         if token[0].islower():
             return f["lcamel"]
         # Capitalised: an identifier, a file association id, or the name people read.
@@ -204,6 +210,24 @@ def rewrite_rust(text, keep_literals):
     return "".join(out)
 
 
+APPS = "|".join(STEMS)
+FILE_EXT = r"(?:exe|lnk|log|tsv|png|ico|icns|desktop|json|svg|wxs|wxi|msi|ron|toml|md|txt|zip|dmg|app|pdf|dev|com|org|xml|yml|ps1|dll|pdb|portable|tmp|lock|bak|sock|pid|scratch)\b"
+# Where code needs an identifier, not a file name: dotted keys ("lantern_pdf.page_split", a
+# framework rule), log filters and targets, which name Rust module paths.
+IDENT_STRINGS = [
+    re.compile(rf'(?<=io[.]github[.]bluetwinklez[.])lantern-({APPS})(?=[.]nightly)'),
+    re.compile(rf'(?<=")lantern-({APPS})(?=\.(?!{FILE_EXT})[a-z_])'),
+    re.compile(rf'(?<![-.\w])lantern-({APPS})(?=\*|=[a-z]{{3,5}}\b)'),
+    re.compile(rf'(?:(?<=level_for\(")|(?<=target: ")|(?<=target\("))lantern-({APPS})(?![\w-])'),
+]
+
+
+def identifier_strings(text):
+    for rx in IDENT_STRINGS:
+        text = rx.sub(lambda m: f"lantern_{m.group(1)}", text)
+    return text
+
+
 def protect(text, patterns):
     saved = []
 
@@ -233,7 +257,7 @@ def transform(text, rel):
     text, saved = protect(text, PROTECT_RX + [copyright_lines])
     if rel.suffix == ".rs":
         keep = any(p.endswith("-format") for p in rel.parts)
-        text = rewrite_rust(text, keep)
+        text = identifier_strings(rewrite_rust(text, keep))
     else:
         text = rewrite(text)
     return restore(text, saved)
@@ -473,6 +497,25 @@ class Tree:
                     path.unlink()
 
 
+def drop_i18n_steps(tree):
+    """Apps that carry their translations in-tree have no catalog pin to check out."""
+    ci = tree / ".github" / "workflows" / "lantern.yml"
+    if (tree / "lantern-i18n.rev").exists() or not ci.exists():
+        return
+    out, skipping = [], False
+    for line in read(ci).split(chr(10)):
+        if line.startswith(("      - &pins", "      - &i18n")):
+            skipping = True
+            continue
+        if skipping and line.startswith("        "):
+            continue
+        skipping = False
+        if line in ("      - *pins", "      - *i18n") or line.startswith("  LANTERN_I18N_"):
+            continue
+        out.append(line)
+    write(ci, chr(10).join(out))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("tree", type=Path)
@@ -530,6 +573,7 @@ def main():
         import icons
         print(f"icons drawn: {icons.draw_app(tree, stem)}")
         print("overlay applied")
+        drop_i18n_steps(tree)
 
 
 if __name__ == "__main__":

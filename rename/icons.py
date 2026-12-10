@@ -213,3 +213,22 @@ def draw_app(tree, stem):
     brand.mkdir(parents=True, exist_ok=True)
     (brand / "lantern-mark.svg").write_text(svg(app, title), encoding="utf-8", newline="\n")
     return count + 1
+
+
+def draw_wordmark(tree, text):
+    """`assets/brand/wordmark-{dark,light}-ink.png`: the mark and the app's name."""
+    from PIL import ImageFont
+
+    tree = Path(tree)
+    fonts = sorted(tree.rglob("Inter-SemiBold.ttf")) or sorted(tree.rglob("Inter*.ttf"))
+    font = ImageFont.truetype(str(fonts[0]), 150) if fonts else ImageFont.load_default(150)
+    stem = text.split()[-1].lower()
+    icon = render(mark(stem), 200)
+    width = 200 + 40 + int(font.getlength(text)) + 8
+    out = tree / "assets" / "brand"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, ink in (("dark", (10, 24, 40, 255)), ("light", (244, 233, 212, 255))):
+        img = Image.new("RGBA", (width, 200), (0, 0, 0, 0))
+        img.alpha_composite(icon, (0, 0))
+        ImageDraw.Draw(img).text((240, 100), text, font=font, fill=ink, anchor="lm")
+        img.save(out / f"wordmark-{name}-ink.png")

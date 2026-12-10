@@ -112,3 +112,20 @@ script that produces this tree from an upstream release (`rename/`).
     ci = (RENAME / "templates" / "app-ci.yml").read_text(encoding="utf-8")
     ci = ci.replace("__FONTS_REV__", revs[UPSTREAM_FONTS]).replace("__SLUG__", f["kebab"]).replace("__NAME__", f["display"])
     t.write(".github/workflows/lantern.yml", ci)
+    fixes(t)
+
+
+def fixes(t):
+    """Places where the longer, hyphenated name changes behaviour or test sample layout."""
+    # the XFDF attributes keep their old prefix (they're in saved files), so declare that one
+    for rel in ("crates/xfdf/src/xfdf.rs", "crates/xfdf/src/tests.rs"):
+        t.write(rel, t.read(rel).replace("xmlns:lantern-pdf=", "xmlns:pdfcraft="))
+    # CUPS option values can't hold spaces
+    spool = "crates/print/src/spool.rs"
+    t.replace(spool, 'job_option_value(value, "Lantern PDF")', 'job_option_value(value, "LanternPDF")')
+    tests = "crates/print/src/tests.rs"
+    t.write(tests, t.read(tests).replace('as_deref(), Some("Lantern PDF"),', 'as_deref(), Some("LanternPDF"),'))
+    # line-wrapping tests need a sample word as wide as the upstream name
+    for rel, old, new in (("crates/annot/src/tests.rs", "Lantern PDF text", "Lanterns text"),
+                          ("crates/edit/src/tests.rs", "Lantern PDF rewraps", "Lanterns rewraps")):
+        t.write(rel, t.read(rel).replace(old, new))
