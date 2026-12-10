@@ -1,9 +1,9 @@
 // Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
-//! Lantern Vector `.lantern-vector` documents: one JSON object, gzip-compressed when saved with Use
+//! Lantern Vector `.vectorcraft` documents: one JSON object, gzip-compressed when saved with Use
 //! Compression:
 //!
 //! ```text
-//! { "format": "lantern-vector", "version": 4, "generator": "Lantern Vector 0.1.0",
+//! { "format": "vectorcraft", "version": 4, "generator": "Lantern Vector 0.1.0",
 //!   "preview": { "mime": "image/png", "data": "<base64>" },
 //!   "pdf": { "mime": "application/pdf", "blob": [offset, length] },
 //!   "document": { "artboards": [...], "layers": [...], ... }, ... }

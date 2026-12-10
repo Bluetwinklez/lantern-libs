@@ -75,8 +75,8 @@ pub fn is_compressed(bytes: &[u8]) -> bool {
     bytes.starts_with(&[0x1f, 0x8b])
 }
 
-/// Does `head`, the first bytes of a file (compressed or not), start a `.lantern-vector` file? It
-/// must hold a JSON object whose top-level `format` member is `"lantern-vector"` or `"drawcraft"`
+/// Does `head`, the first bytes of a file (compressed or not), start a `.vectorcraft` file? It
+/// must hold a JSON object whose top-level `format` member is `"vectorcraft"` or `"drawcraft"`
 /// within the first 256 bytes after decompression. Lantern Vector writes `format` first.
 pub fn sniff(head: &[u8]) -> bool {
     const HEAD: usize = 256;

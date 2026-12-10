@@ -1,6 +1,6 @@
 # lantern-lantern-vector-format
 
-The envelope of Lantern Vector's `.lantern-vector` file, for Lantern Vector and for the apps that read its
+The envelope of Lantern Vector's `.vectorcraft` file, for Lantern Vector and for the apps that read its
 files. The document is a type parameter: Lantern Vector supplies its own document type, and a reader
 that needs only the envelope uses `serde::de::IgnoredAny`. The crate takes and returns bytes; it
 does not open files. No `unsafe`, no panics on malformed input, and it builds for
@@ -13,13 +13,13 @@ lantern-lantern-vector-format = { git = "https://github.com/Bluetwinklez/lantern
 
 ## The file
 
-A `.lantern-vector` file is UTF-8 JSON, gzip-compressed when saved with Use Compression. Since
+A `.vectorcraft` file is UTF-8 JSON, gzip-compressed when saved with Use Compression. Since
 version 4, entries of `INLINE_MAX` (8 KiB) or more follow the JSON after `BLOB_MAGIC`
 (`\n\0VCBLOBS\0`) and give `"blob": [offset, length]` instead of base64 `data`.
 
 | Member | Type | Written |
 |---|---|---|
-| `format` | `String` | `"lantern-vector"`, or `"drawcraft"` in versions 1 and 2 |
+| `format` | `String` | `"vectorcraft"`, or `"drawcraft"` in versions 1 and 2 |
 | `version` | `u32` | 1 to `VERSION` (5); live stars in the document from `LIVE_STAR_SINCE` (5) |
 | `generator` | `Option<String>` | `"Lantern Vector <app version>"` |
 | `preview` | `Option<Image>` | a PNG of the first artboard, at most `PREVIEW_MAX` (256) pixels on its longer side |
@@ -74,7 +74,7 @@ let pdf = file.pdf.map(|p| entries.bytes(&p)).transpose()?.flatten();
 ```
 
 - `sniff(head)` recognizes a file, plain or gzip, from its first 256 bytes after decompression:
-  they start with `{` and the first `"format"` member is `"lantern-vector"` or `"drawcraft"`, with
+  they start with `{` and the first `"format"` member is `"vectorcraft"` or `"drawcraft"`, with
   JSON escapes in the key and value decoded.
 - `is_compressed(bytes)` checks for the gzip magic bytes.
 - `split_tail(bytes)` and `json_part(bytes)` find the JSON and the data after it in an
