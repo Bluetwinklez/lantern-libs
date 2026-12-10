@@ -1,0 +1,22 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-vector-effects"
+version = "0.18.0"
+edition.workspace = true
+license.workspace = true
+description = "Lantern Vector live effects evaluated to geometry"
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-vector-geom = { path = "../lantern-vector-geom" }
+lantern-vector-three-d = { path = "../lantern-vector-three-d" }
+lantern-vector-doc = { path = "../lantern-vector-doc" }
+lantern-vector-pathops = { path = "../lantern-vector-pathops" }
+lantern-vector-text = { path = "../lantern-vector-text", default-features = false }
+lantern-vector-plugins = { path = "../lantern-vector-plugins" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "tiff", "bmp", "tga"] }
+kurbo = { version = "0.13", features = ["serde"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+

@@ -1,0 +1,41 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-table"
+description = "Spreadsheet widgets for Lantern apps: the cell grid, outline bands, field lists, conditions, charts, slicers, reference picking, selection statistics, error tags and filter buttons."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+# Every test lives in the `it` integration binary, so `cargo test` builds the library once.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "lantern-ui/suite"]
+default = []
+# The table widgets (`lantern_table::ui`).
+ui = ["dep:lantern-ui", "dep:lantern-behavior", "dep:lantern-keymap", "dep:lantern-theme", "dep:egui"]
+# The widgets' stories and trials (`tests/it`).
+screen-testing = ["ui", "lantern-ui/testing"]
+
+[dependencies]
+lantern-behavior = { workspace = true, optional = true }
+lantern-keymap = { workspace = true, optional = true }
+lantern-theme = { workspace = true, optional = true }
+lantern-ui = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+
+[dev-dependencies]
+lantern-table = { path = ".", features = ["suite"] }
+egui = { workspace = true }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false
+required-features = ["suite"]

@@ -1,0 +1,19 @@
+// Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+//! The integration binary of lantern-layers: every test is a registered trial.
+
+pub(crate) mod blend_rows;
+pub(crate) mod comps;
+pub(crate) mod panel_drag_menu;
+pub(crate) mod panel_eye;
+pub(crate) mod panel_filter;
+pub(crate) mod panel_input;
+pub(crate) mod panel_memo;
+pub(crate) mod panel_order;
+pub(crate) mod panel_reveal;
+pub(crate) mod panel_rows;
+
+lantern_ui::registry!();
+
+fn main() {
+    lantern_ui::testing::run(module_path!(), env!("CARGO_PKG_NAME"), &lantern_ui::testing::Registry::of(&[register, lantern_layers::testing::register]));
+}

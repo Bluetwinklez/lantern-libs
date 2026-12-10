@@ -1,0 +1,15 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-indd"
+description = "Shared InDesign document to IDML conversion facade for Lantern applications"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+indd = { workspace = true }
+
+[lints]
+workspace = true

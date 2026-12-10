@@ -1,0 +1,26 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-scraft-format"
+description = "Lantern Sound's versioned native session document model and JSON schema"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-audio = { workspace = true, features = ["lossless-encode", "peaks"] }
+lantern-midi = { workspace = true, features = ["serde"] }
+lantern-time.workspace = true
+lantern-zip.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+lantern-testkit = { workspace = true }
+lantern-audio = { workspace = true, features = ["decode", "serde"] }
+proptest.workspace = true

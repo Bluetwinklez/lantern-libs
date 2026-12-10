@@ -1,0 +1,32 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-theme-editor"
+description = "The theme editor's panels: the token browser, token detail, problems list and app size overrides over an explained theme."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target runs the stories registered by the crate.
+harness = false
+
+[features]
+suite = ["screen-testing", "lantern-ui/suite"]
+default = []
+# The panels' stories.
+screen-testing = ["lantern-ui/testing"]
+
+[dependencies]
+lantern-behavior = { workspace = true }
+lantern-theme = { workspace = true }
+lantern-ui = { workspace = true }
+egui = { workspace = true }
+
+[dev-dependencies]
+lantern-ui = { workspace = true, features = ["suite"] }
+
+[lints]
+workspace = true

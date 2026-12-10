@@ -1,0 +1,36 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-mesh"
+description = "3D mesh file formats behind one neutral model: STL and Wavefront OBJ/MTL readers and writers, a glTF 2.0 / GLB reader and GLB writer, and PLY, FBX, 3MF, COLLADA and Alembic readers, bounded on hostile input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["stl", "obj", "ply", "gltf", "fbx", "threemf"]
+stl = []
+obj = []
+ply = []
+gltf = []
+fbx = ["dep:miniz_oxide", "dep:lantern-zip"]
+threemf = ["dep:lantern-opc", "dep:lantern-xml"]
+dae = ["dep:lantern-xml"]
+abc = []
+
+[dependencies]
+# glTF reading and writing, and the `extensions` and `extras` values in the model.
+serde_json = { workspace = true }
+# zlib-compressed arrays in binary FBX.
+miniz_oxide = { version = "0.9", optional = true }
+lantern-zip = { workspace = true, optional = true }
+# 3MF is an OPC package of XML parts.
+lantern-opc = { workspace = true, optional = true }
+lantern-xml = { workspace = true, optional = true }
+
+[dev-dependencies]
+lantern-testkit = { workspace = true }

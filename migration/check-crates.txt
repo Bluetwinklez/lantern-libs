@@ -1,0 +1,20 @@
+# Domain crates the compile check builds: one line per crate, `<package> <features>`,
+# features comma-separated (may be empty), lines sorted. Each crate's branch adds its own line.
+lantern-automation ui
+lantern-browse ui
+lantern-color-ui ui
+lantern-dialogs ui
+lantern-draw ui
+lantern-font-manager ui
+lantern-imaging ui,screen-testing
+lantern-layers
+lantern-menu
+lantern-pages ui
+lantern-print ui
+lantern-review ui
+lantern-table ui
+lantern-text find,font-picker,ui
+lantern-theme-store ui
+lantern-timeline ui,screen-testing
+lantern-ui color_fonts,system_fonts
+lantern-update ui
