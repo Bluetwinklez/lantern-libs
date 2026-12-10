@@ -1,0 +1,21 @@
+name: Lantern libraries
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["rename/**", "**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Test the crates the apps update and open files through
+        run: cargo test -p lantern-update -p lantern-keymap -p lantern-docpath -p lantern-settings -p lantern-pdfkit --no-fail-fast

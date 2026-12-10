@@ -1,11 +1,12 @@
+// Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
 //! The notices family: the settings notices and each window's toasts.
 
-use craft_theme::variant::Tone;
-use craft_ui::notices::{SaveResult, SettingsNoticeState, SettingsStatus};
-use craft_ui::runtime::env::WindowKey;
-use craft_ui::runtime::toast::{self, Toast};
-use craft_ui::shell::AppShell;
-use craft_ui::testing::{Fixture, trial};
+use lantern_theme::variant::Tone;
+use lantern_ui::notices::{SaveResult, SettingsNoticeState, SettingsStatus};
+use lantern_ui::runtime::env::WindowKey;
+use lantern_ui::runtime::toast::{self, Toast};
+use lantern_ui::shell::AppShell;
+use lantern_ui::testing::{Fixture, trial};
 
 fn failed() -> SaveResult {
     SaveResult::Failed("disk full".to_owned())
@@ -70,8 +71,8 @@ fn a_toast_shows_in_the_body_of_its_own_window() {
 /// Dismissing the focused toast hands the focus to the next card, and the last one back to where it came from.
 #[trial]
 fn a_dismissed_toast_hands_the_focus_on_and_the_last_returns_it() {
-    use craft_ui::buttons::Button;
-    use craft_ui::contract::Show as _;
+    use lantern_ui::buttons::Button;
+    use lantern_ui::contract::Show as _;
     use egui::{Key, Modifiers};
 
     let mut posted = false;
@@ -92,7 +93,7 @@ fn a_dismissed_toast_hands_the_focus_on_and_the_last_returns_it() {
     fixture.settle();
     let focused_name = |fixture: &Fixture| {
         let tree = fixture.tree();
-        tree.name_of(craft_ui::testing::access::focused_key(tree)).map(str::to_owned)
+        tree.name_of(lantern_ui::testing::access::focused_key(tree)).map(str::to_owned)
     };
     for _ in 0..6 {
         if focused_name(&fixture).as_deref() == Some("Before") {
@@ -117,8 +118,8 @@ fn a_dismissed_toast_hands_the_focus_on_and_the_last_returns_it() {
 /// center reports `NoticeEnd::Dropped` for its own notice.
 #[trial]
 fn the_cap_drops_a_card_that_would_leave_by_itself_and_reports_it() {
-    use craft_ui::notices::{NoticeCenter, NoticeEnd, PostedNotice};
-    use craft_ui::runtime::toast::{ToastAction, ToastEnd};
+    use lantern_ui::notices::{NoticeCenter, NoticeEnd, PostedNotice};
+    use lantern_ui::runtime::toast::{ToastAction, ToastEnd};
     use std::cell::RefCell;
     use std::rc::Rc;
 
@@ -158,7 +159,7 @@ fn the_cap_drops_a_card_that_would_leave_by_itself_and_reports_it() {
 /// message, and its Cancel action ends it as an action.
 #[trial]
 fn the_cap_never_drops_a_progress_card() {
-    use craft_ui::runtime::toast::{ToastAction, ToastEnd};
+    use lantern_ui::runtime::toast::{ToastAction, ToastEnd};
 
     let window = WindowKey::new("toast-progress-shell");
     let shell = window.clone();
@@ -201,8 +202,8 @@ fn the_cap_never_drops_a_progress_card() {
 /// against it. It expires one full timeout after the leave.
 #[trial]
 fn a_card_left_after_a_long_still_hover_gets_its_whole_delay() {
-    use craft_ui::runtime::toast::ToastEnd;
-    use craft_ui::testing::pointer::moved;
+    use lantern_ui::runtime::toast::ToastEnd;
+    use lantern_ui::testing::pointer::moved;
     use std::cell::Cell;
     use std::rc::Rc;
 
@@ -260,7 +261,7 @@ fn a_shell_can_center_its_toasts() {
     });
     fixture.room(egui::vec2(900.0, 500.0)).settle();
     let text = fixture.texts().iter().find(|painted| painted.text == "Saved document").expect("the toast is drawn").rect;
-    let layers = craft_ui::testing::snapshot::layer_rects(fixture.ctx());
+    let layers = lantern_ui::testing::snapshot::layer_rects(fixture.ctx());
     let card = layers.iter().find(|rect| rect.contains(text.center())).expect("the toast layer contains its text");
     assert!((card.center().x - fixture.shown().center().x).abs() < 1.0, "the notice is centred: {card:?}");
 }

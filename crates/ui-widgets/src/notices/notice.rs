@@ -1,3 +1,4 @@
+// Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
 //! `Notice` (20.3): a message in a tone with an icon, an optional title, actions and a dismiss button. One leaf
 //! covers the inline notice, the toast card and the empty state; the layout is a style key. Actions and the
 //! dismiss button are parts that wear the faces of `Link`, `Button` and `IconButton`.
@@ -12,9 +13,9 @@ use crate::primitives::{HAlign, IconSpec, TextRun, Wrap};
 use crate::runtime::commands::CommandRef;
 use crate::runtime::env::{EnvView, Label};
 use crate::style::{ComponentStyle, IconLook, Insets, StyleColor, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole, UiTokens};
-use craft_behavior::{Flow, IconId, Metrics, NavShape, PartKey, Proposal, Roving, Sense};
-use craft_i18n::Format;
-use craft_theme::{Rgba, Stateful, States, Variant, variant::Tone};
+use lantern_behavior::{Flow, IconId, Metrics, NavShape, PartKey, Proposal, Roving, Sense};
+use lantern_i18n::Format;
+use lantern_theme::{Rgba, Stateful, States, Variant, variant::Tone};
 use egui::{Align, Pos2, Rect, Response, Vec2};
 
 /// Where a notice sits and how much room it takes.

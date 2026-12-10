@@ -32,7 +32,8 @@ STEMS = {
 HEADER_MARK = "Modified from upstream by " + OWNER
 
 # Never rewritten: licences, notices, attributions.
-KEEP_NAMES = re.compile(r"^(LICEN[SC]E|NOTICE|COPYING|COPYRIGHT|ATTRIBUTION|OFL|THIRD[-_]PARTY|AUTHORS)", re.I)
+KEEP_NAMES = re.compile(r"^(LICEN[SC]E|NOTICE|COPYING|COPYRIGHT|ATTRIBUTION|OFL|THIRD[-_]PARTY|AUTHORS)"
+                        r"(?![A-Za-z])(?![^/]*\.(?:rs|py|js|ts|sh|ps1)$)", re.I)
 KEEP_DIRS = {"licenses", "licences", "contributors", ".git", "target"}
 # Lines that carry a copyright statement are left as they are.
 COPYRIGHT_LINE = re.compile(r"copyright\s*(\(c\)|©|\d{4})|©\s*\d{4}|\(c\)\s*\d{4}", re.I)
@@ -103,6 +104,7 @@ def brand_rules():
     return [
         (r"ArtCraft Launcher", "Lantern"),
         (r"ArtCraftLauncher", "Lantern"),
+        (r"Crafting Apps", "Lantern apps"),
         (r"artcraft-launcher", "lantern"),
         (r"artcraft_launcher", "lantern"),
         (r"ARTCRAFT", "LANTERN"),
@@ -172,6 +174,7 @@ def rewrite(text, code=False):
         text = rx.sub(rep, text)
     text = PRINTCRAFT.sub(lambda m: "LanternPdfOld" if m.group(0)[0].isupper() else "lanternpdfold", text)
     text = rename_apps(text, code)
+    text = text.replace("Lantern PDF PDF", "Lantern PDF")  # "PdfCraft PDF workbench"
     return rename_craft(text, code)
 
 
@@ -354,7 +357,7 @@ def map_revs(tree, revs):
     """Point git dependencies at the Lantern mirrors' commits. `revs` maps old sha -> new sha."""
     count = 0
     for path, rel in walk(tree):
-        if not path.is_file() or rel.parts[0] == "rename" or not (path.name in ("Cargo.toml", "Cargo.lock") or path.suffix in (".rs", ".rev")):
+        if not path.is_file() or rel.parts[0] == "rename" or not (path.name in ("Cargo.toml", "Cargo.lock") or path.suffix in (".rs", ".rev", ".yml")):
             continue
         text = read(path)
         if text is None:
@@ -438,6 +441,20 @@ class Tree:
         if found != count:
             sys.exit(f"overlay: expected {count} of {old!r} in {rel}, found {found}")
         write(path, header_for(Path(rel), text.replace(old, new)))
+
+    def cut(self, rel, start, end):
+        """Remove from the line holding `start` up to (not including) the line holding `end`."""
+        path = self.root / rel
+        text = read(path)
+        a = text.find(start)
+        if a < 0:
+            return
+        b = text.find(end, a)
+        if b < 0:
+            sys.exit(f"overlay: {end!r} not found after {start!r} in {rel}")
+        a = text.rfind("\n", 0, a) + 1
+        b = text.rfind("\n", 0, b) + 1
+        write(path, header_for(Path(rel), text[:a] + text[b:]))
 
     def write(self, rel, content):
         path = self.root / rel
