@@ -1,0 +1,26 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-ui-test-kit"
+description = "Test kits shared by the lantern-ui crates' integration binaries."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[lib]
+test = false
+doctest = false
+
+[features]
+suite = ["lantern-ui-contract/suite"]
+
+[dependencies]
+lantern-ui-contract = { workspace = true, features = ["testing"] }
+egui = { workspace = true }
+lantern-behavior = { workspace = true }
+lantern-host = { workspace = true }

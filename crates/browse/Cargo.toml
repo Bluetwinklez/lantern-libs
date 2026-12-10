@@ -1,0 +1,45 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-browse"
+description = "Browsing for Lantern apps: places and folder listings, linked files, file thumbnails, and (`ui`) the tile grid, media bin, places tree, compare tile and relink."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# screen tests in tests/it.
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "lantern-ui/suite"]
+default = []
+# The browsing widgets (`lantern_browse::ui`) and `FileThumbSource`.
+ui = ["dep:lantern-behavior", "dep:lantern-ui", "dep:egui", "dep:kurbo", "dep:lantern-keymap"]
+# The widgets' stories and trials (`tests/it`).
+screen-testing = ["ui", "lantern-ui/testing"]
+
+[dependencies]
+lantern-behavior = { workspace = true, optional = true }
+lantern-docpath = { workspace = true }
+lantern-host = { workspace = true }
+lantern-i18n = { workspace = true }
+lantern-keymap = { workspace = true, optional = true }
+lantern-platform = { workspace = true }
+lantern-settings = { workspace = true }
+lantern-theme = { workspace = true }
+lantern-ui = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+kurbo = { workspace = true, optional = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+lantern-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+tempfile = "3"

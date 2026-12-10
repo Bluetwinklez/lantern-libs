@@ -1,0 +1,35 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+autotests = false
+name = "lantern-behavior"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Pure UI behaviours for lantern-ui: press lifecycle, drags, navigation, layout rules and edit events, with no egui"
+
+[lints]
+workspace = true
+
+[dependencies]
+emath = { version = "0.37", default-features = false }
+kurbo = { workspace = true }
+# `Intent` carries AccessKit actions; the one data crate beyond layer 0 and emath.
+accesskit = "0.25"
+smallvec = "1"
+bitflags = "2"
+lantern-host = { workspace = true }
+# Decimal digits of every script in typed numbers (`quantity`); lantern-host already brings it in.
+lantern-i18n = { workspace = true }
+lantern-keymap = { workspace = true }
+lantern-theme = { workspace = true }
+# Value types readers hold in `Tracked` derive its `PlainData` marker.
+lantern-tracked = { workspace = true }
+lantern-ui-macros = { workspace = true }
+
+# The dock layout is a persisted shape.
+serde = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

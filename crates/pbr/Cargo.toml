@@ -1,0 +1,37 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-pbr"
+description = "Image-based lighting for physically based rendering: equirect environments, a GGX-prefiltered specular chain, SH9 diffuse irradiance and the metallic-roughness BRDF"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+parallel = ["dep:rayon"]
+# The conversion from lantern-mesh's glTF metallic-roughness material.
+mesh = ["dep:lantern-mesh"]
+# The conversion from lantern-materialx's resolved shader inputs.
+materialx = ["dep:lantern-materialx"]
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-materialx = { workspace = true, optional = true }
+lantern-mesh = { path = "../mesh", default-features = false, optional = true }
+lantern-texture = { workspace = true }
+rayon = { workspace = true, optional = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+lantern-materialx = { workspace = true }
+lantern-mesh = { path = "../mesh", default-features = false }
+lantern-pbr = { path = ".", features = ["parallel", "mesh", "materialx"] }
+# The differential tests run verbatim copies of the apps' previous code, which uses glam and rayon.
+glam = "0.30"
+# Parses and validates the WGSL text of `SHADE_WGSL`.
+naga = { version = "30.0.1", features = ["wgsl-in"] }
+rayon = { workspace = true }

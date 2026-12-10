@@ -1,0 +1,366 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["vendor/krilla", "vendor/hayro", "vendor/hayro-interpret", "vendor/hayro-syntax", "vendor/hayro-jbig2", "vendor/hayro-cmap", "vendor/hayro-postscript", "vendor/linesweeper", "vendor/vello_common", "vendor/vello_cpu", "vendor/kurbo", "vendor/skrifa"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Bluetwinklez/lantern-libs"
+
+[workspace.dependencies]
+lantern-android-res = { path = "crates/android-res" }
+lantern-audio-dsp = { path = "crates/audio-dsp" }
+lantern-xfa = { path = "crates/xfa" }
+lantern-evm = { path = "crates/evm" }
+lantern-java-class = { path = "crates/java-class" }
+lantern-sourcemap = { path = "crates/sourcemap" }
+lantern-pcap = { path = "crates/pcap" }
+lantern-har = { path = "crates/har" }
+lantern-xfdf = { path = "crates/xfdf" }
+lantern-jsonc = { path = "crates/jsonc" }
+lantern-palette = { path = "crates/palette" }
+lantern-score = { path = "crates/score" }
+lantern-sqlite = { path = "crates/sqlite" }
+lantern-shx = { path = "crates/shx" }
+lantern-http-url = { path = "crates/http-url" }
+lantern-usd = { path = "crates/usd" }
+lantern-smime = { path = "crates/smime" }
+lantern-ssip = { path = "crates/ssip" }
+lantern-ber = { path = "crates/ber" }
+lantern-proto = { path = "crates/proto" }
+lantern-render-parity = { path = "crates/render-parity" }
+lantern-shared-vec = { path = "crates/shared-vec" }
+# The Bluetwinklez fork at the upstream 0.6.9 commit, so fixes can be carried and sent upstream.
+acadrust = { git = "https://github.com/Bluetwinklez/lantern-acadrust.git", rev = "2eedc564bcb4eff899259bc8c59d020f7388600e" }
+log = "0.4"
+# internal: add a crate here as `lantern-<name> = { path = "crates/<name>" }` once another member depends on it
+lantern-plist = { path = "crates/plist" }
+lantern-gpu-device = { path = "crates/gpu-device" }
+lantern-wasm = { path = "crates/wasm" }
+lantern-gpu-yuv = { path = "crates/gpu-yuv" }
+lantern-platform = { path = "crates/platform" }
+lantern-png = { path = "crates/png" }
+lantern-aep = { path = "crates/aep" }
+lantern-affinity = { path = "crates/affinity" }
+lantern-win32 = { path = "crates/win32" }
+lantern-appkit = { path = "crates/appkit" }
+lantern-wayland = { path = "crates/wayland" }
+lantern-cdr = { path = "crates/cdr" }
+lantern-ai = { path = "crates/ai" }
+lantern-ai-core = { path = "crates/ai-core" }
+lantern-anicraft-format = { path = "crates/anicraft-format" }
+lantern-pdfkit = { path = "crates/pdf", version = "=0.1.0" }
+lantern-pe = { path = "crates/pe" }
+lantern-ps = { path = "crates/ps", version = "=0.1.0" }
+lantern-pdn = { path = "crates/pdn" }
+lantern-plate-test = { path = "crates/plate-test" }
+pdf-writer = "0.15"
+miniz_oxide = "0.8"
+weezl = "0.1"
+skrifa = "0.47"
+krilla = { version = "=0.8.2", default-features = false, features = ["raster-images"] }
+hayro = { version = "=0.7.1", default-features = false }
+hayro-interpret = { version = "=0.7.0", default-features = false, features = ["embed-fonts", "embed-cmaps"] }
+hayro-syntax = { version = "=0.7.2", default-features = false, features = ["std"] }
+bytemuck = "1"
+kurbo = "0.13"
+thiserror = "2"
+lantern-gzip = { path = "crates/gzip" }
+lantern-lantern-grid-format = { path = "crates/lantern-grid-format" }
+lantern-aaf = { path = "crates/aaf" }
+lantern-avid-media-composer = { path = "crates/avid-media-composer" }
+lantern-prproj = { path = "crates/prproj" }
+lantern-behavior = { path = "crates/behavior" }
+lantern-atomic = { path = "crates/atomic" }
+# The Lantern's app list for AI agents (Bluetwinklez/lantern-ai-integrations, crates/app/ai-agents).
+lantern-ai-agents = { git = "https://github.com/Bluetwinklez/lantern-ai-integrations", rev = "7cbd106d4aa44d40bde42a4040262c118538b383" }
+lantern-dex = { path = "crates/dex" }
+lantern-captions = { path = "crates/captions" }
+lantern-cfb = { path = "crates/cfb" }
+lantern-codepage = { path = "crates/codepage" }
+lantern-cms = { path = "crates/cms" }
+lantern-cloud = { path = "crates/cloud" }
+lantern-cloud-local = { path = "crates/cloud-local" }
+lantern-cloud-ui = { path = "crates/cloud-ui" }
+lantern-color = { path = "crates/color" }
+lantern-scopes = { path = "crates/scopes" }
+lantern-color-ui = { path = "crates/color-ui" }
+lantern-color-transform = { path = "crates/color-transform" }
+lantern-frame = { path = "crates/frame" }
+lantern-crs = { path = "crates/crs" }
+lantern-crw = { path = "crates/crw" }
+lantern-csv = { path = "crates/csv" }
+lantern-dav = { path = "crates/dav" }
+lantern-automation = { path = "crates/automation" }
+lantern-browse = { path = "crates/browse" }
+lantern-dialogs = { path = "crates/dialogs" }
+lantern-doc-binary = { path = "crates/doc-binary" }
+lantern-docx = { path = "crates/docx" }
+lantern-document-bundle = { path = "crates/document-bundle" }
+lantern-mcmat = { path = "crates/mcmat" }
+lantern-sbs = { path = "crates/sbs" }
+lantern-lantern-deck-format = { path = "crates/lantern-deck-format" }
+lantern-lantern-design-format = { path = "crates/lantern-design-format" }
+lantern-dxf = { path = "crates/dxf" }
+lantern-drawingml = { path = "crates/drawingml" }
+lantern-ease = { path = "crates/ease" }
+lantern-eps = { path = "crates/eps" }
+lantern-elf = { path = "crates/elf" }
+lantern-file-formats = { path = "crates/file-formats" }
+lantern-file-import = { path = "crates/file-import" }
+lantern-vector-doc = { path = "crates/lantern-vector-doc" }
+lantern-vector-eps = { path = "crates/lantern-vector-eps" }
+lantern-doc = { path = "crates/doc" }
+lantern-docpath = { path = "crates/docpath" }
+lantern-dpx = { path = "crates/dpx" }
+lantern-draw = { path = "crates/draw" }
+lantern-dwg = { path = "crates/dwg" }
+lantern-fcproj-format = { path = "crates/fcproj-format" }
+lantern-ecproj-format = { path = "crates/ecproj-format" }
+lantern-esign = { path = "crates/esign" }
+lantern-figma-rest = { path = "crates/figma-rest" }
+lantern-exr = { path = "crates/exr" }
+lantern-flags = { path = "crates/flags" }
+lantern-font-catalog = { path = "crates/font-catalog" }
+lantern-font-manager = { path = "crates/font-manager" }
+lantern-font-os-windows = { path = "crates/font-os-windows" }
+lantern-font-store = { path = "crates/font-store" }
+lantern-gainmap = { path = "crates/gainmap" }
+lantern-flow = { path = "crates/flow" }
+lantern-gcode = { path = "crates/gcode" }
+lantern-gif = { path = "crates/gif" }
+lantern-hdr = { path = "crates/hdr" }
+lantern-mesh = { path = "crates/mesh" }
+lantern-mesh-ops = { path = "crates/mesh-ops" }
+lantern-html = { path = "crates/html" }
+lantern-ipp = { path = "crates/ipp" }
+lantern-heif = { path = "crates/heif" }
+lantern-figfile = { path = "crates/fig" }
+lantern-fonts-build = { path = "crates/fonts-build" }
+lantern-font-subset = { path = "crates/font-subset" }
+# The HarfBuzz subsetter from Bluetwinklez's HarfBuzz fork (branch rust-subset-15.0.0: HarfBuzz 15.0.0 plus rust/harfbuzz-subset-sys).
+harfbuzz-subset-sys = { git = "https://github.com/Bluetwinklez/lantern-harfbuzz.git", rev = "878c525a1c8808419fd9b54b20a8151a242cfbcf" }
+lantern-host = { path = "crates/host" }
+lantern-gpu = { path = "crates/gpu" }
+lantern-gpu-null = { path = "crates/gpu-null" }
+lantern-gpu-providers = { path = "crates/gpu-providers" }
+lantern-gpu-wgpu = { path = "crates/gpu-wgpu" }
+lantern-i18n = { path = "crates/i18n" }
+lantern-i18n-build = { path = "crates/i18n-build" }
+lantern-ipc = { path = "crates/ipc" }
+lantern-idml = { path = "crates/idml" }
+lantern-indd = { path = "crates/indd" }
+lantern-jmap = { path = "crates/jmap" }
+lantern-ical = { path = "crates/ical" }
+lantern-imaging = { path = "crates/imaging" }
+lantern-jpeg = { path = "crates/jpeg" }
+lantern-control = { path = "crates/control" }
+lantern-control-protocol = { path = "crates/control-protocol" }
+lantern-jsonrpc = { path = "crates/jsonrpc" }
+lantern-mcp = { path = "crates/mcp" }
+lantern-jxl = { path = "crates/jxl", default-features = false }
+lantern-kiwi = { path = "crates/kiwi" }
+lantern-keymap = { path = "crates/keymap" }
+lantern-assuan = { path = "crates/assuan" }
+lantern-kra = { path = "crates/kra" }
+lantern-asr = { path = "crates/asr" }
+lantern-layers = { path = "crates/layers" }
+lantern-audio = { path = "crates/audio" }
+lantern-latex = { path = "crates/latex" }
+lantern-markdown = { path = "crates/markdown" }
+lantern-macho = { path = "crates/macho" }
+lantern-math = { path = "crates/math" }
+# No default features: lantern-audio turns on the lantern-media modules each of its features needs.
+lantern-media = { path = "crates/media", default-features = false }
+lantern-media-catalog = { path = "crates/media-catalog" }
+lantern-media-source = { path = "crates/media-source" }
+lantern-materialx = { path = "crates/materialx" }
+lantern-material-graph = { path = "crates/material-graph" }
+lantern-media-testkit = { path = "crates/media-testkit" }
+lantern-midi = { path = "crates/midi" }
+lantern-sf2 = { path = "crates/sf2" }
+lantern-mime = { path = "crates/mime" }
+lantern-nest = { path = "crates/nest" }
+lantern-nightly = { path = "crates/nightly" }
+lantern-odf = { path = "crates/odf" }
+lantern-ods = { path = "crates/ods" }
+lantern-prc = { path = "crates/prc" }
+lantern-lottie = { path = "crates/lottie" }
+lantern-menu = { path = "crates/menu" }
+lantern-metafile = { path = "crates/metafile" }
+lantern-offcrypto = { path = "crates/offcrypto" }
+lantern-opc = { path = "crates/opc" }
+lantern-openpgp = { path = "crates/openpgp" }
+lantern-ora = { path = "crates/ora" }
+lantern-pptx = { path = "crates/pptx" }
+lantern-ppt-binary = { path = "crates/ppt-binary" }
+lantern-penpot = { path = "crates/penpot" }
+lantern-pcraft-format = { path = "crates/pcraft-format" }
+lantern-pcraft-bundle = { path = "crates/pcraft-bundle" }
+lantern-pkcs7 = { path = "crates/pkcs7" }
+lantern-plotter = { path = "crates/plotter" }
+lantern-prepress = { path = "crates/prepress" }
+lantern-pages = { path = "crates/pages" }
+lantern-press-print = { path = "crates/press-print" }
+lantern-print = { path = "crates/print" }
+lantern-proof = { path = "crates/proof" }
+lantern-raster-codecs = { path = "crates/raster-codecs" }
+lantern-image-codecs = { path = "crates/image-codecs" }
+lantern-dds = { path = "crates/dds" }
+lantern-psd = { path = "crates/psd" }
+lantern-pst = { path = "crates/pst" }
+lantern-quit = { path = "crates/quit" }
+lantern-rtf = { path = "crates/rtf" }
+lantern-raw = { path = "crates/raw" }
+lantern-crop-geom = { path = "crates/crop-geom" }
+lantern-develop = { path = "crates/develop" }
+lantern-develop-model = { path = "crates/develop-model" }
+lantern-sheet = { path = "crates/sheet" }
+lantern-sketch = { path = "crates/sketch" }
+lantern-review = { path = "crates/review" }
+lantern-settings = { path = "crates/settings" }
+lantern-lantern-fig-format = { path = "crates/lantern-fig-format" }
+lantern-scraft-format = { path = "crates/scraft-format" }
+lantern-time = { path = "crates/time" }
+lantern-silhouette-studio = { path = "crates/silhouette-studio" }
+lantern-suite-account = { path = "crates/suite-account" }
+lantern-svg = { path = "crates/svg" }
+lantern-stencilcraft-format = { path = "crates/stencilcraft-format" }
+lantern-stencilcraft-document = { path = "crates/stencilcraft-document" }
+lantern-stream-codecs = { path = "crates/stream-codecs" }
+lantern-testkit = { path = "crates/testkit" }
+lantern-geom = { path = "crates/geom" }
+lantern-pathops = { path = "crates/pathops" }
+lantern-trace = { path = "crates/trace" }
+lantern-text = { path = "crates/text" }
+lantern-tcraft = { path = "crates/tcraft" }
+lantern-texture = { path = "crates/texture" }
+lantern-pbr = { path = "crates/pbr" }
+lantern-raster3d = { path = "crates/raster3d" }
+lantern-tga = { path = "crates/tga" }
+lantern-timeline = { path = "crates/timeline" }
+lantern-tiff = { path = "crates/tiff" }
+lantern-metadata = { path = "crates/metadata" }
+lantern-table = { path = "crates/table" }
+lantern-theme = { path = "crates/theme" }
+lantern-theme-editor = { path = "crates/theme-editor" }
+lantern-theme-store = { path = "crates/theme-store" }
+lantern-tracked = { path = "crates/tracked" }
+lantern-ui = { path = "crates/ui" }
+lantern-ui-canvas = { path = "crates/ui-canvas" }
+lantern-ui-contract = { path = "crates/ui-contract" }
+lantern-ui-panels = { path = "crates/ui-panels" }
+lantern-ui-patterns = { path = "crates/ui-patterns" }
+lantern-ui-shell = { path = "crates/ui-shell" }
+lantern-ui-test-kit = { path = "crates/ui-test-kit" }
+lantern-ui-widgets = { path = "crates/ui-widgets" }
+lantern-ui-macros = { path = "crates/ui-macros" }
+lantern-update = { path = "crates/update" }
+lantern-vcard = { path = "crates/vcard" }
+lantern-lantern-vector-format = { path = "crates/lantern-vector-format" }
+lantern-vectordrawable = { path = "crates/vectordrawable" }
+lantern-xls = { path = "crates/xls" }
+lantern-xfl = { path = "crates/xfl" }
+lantern-wordmodel = { path = "crates/wordmodel" }
+lantern-xlsx = { path = "crates/xlsx" }
+indd = { git = "https://github.com/Bluetwinklez/lantern-indd-utils", rev = "0ba7390538f535253c2fad137fc9c69ba2c46ec8" }
+lantern-xcf = { path = "crates/xcf" }
+lantern-xml = { path = "crates/xml" }
+lantern-zip = { path = "crates/zip" }
+lantern-y4m = { path = "crates/y4m" }
+lantern-sniff = { path = "crates/sniff" }
+lantern-tar = { path = "crates/tar" }
+lantern-format = { path = "crates/format" }
+lantern-mcp-server = { path = "crates/mcp-server" }
+lantern-epub = { path = "crates/epub" }
+lantern-ews = { path = "crates/ews" }
+lantern-video = { path = "crates/video" }
+lantern-snappy = { path = "crates/snappy" }
+lantern-web-api = { path = "crates/web-api" }
+lantern-tablet = { path = "crates/tablet" }
+lantern-window = { path = "crates/window" }
+# egui's colour types alone, for crates that convert to and from them without egui.
+ecolor = { version = "0.37", default-features = false }
+lantern-web-host = { path = "crates/web-host" }
+lantern-webp = { path = "crates/webp" }
+egui = { version = "0.37", default-features = false }
+bitflags = "2"
+md5 = { package = "md-5", version = "0.10", default-features = false }
+jxl-oxide = { version = "0.12", default-features = false }
+jixel = "=0.3.4"
+rayon = "1"
+scoped-tls = "1"
+smallvec = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+typeid = "1"
+proptest = "1.7"
+# Character sets of the WHATWG Encoding Standard (lantern-mime). (Apache-2.0 OR MIT) AND BSD-3-Clause.
+encoding_rs = "0.8"
+# All date/time conversion goes through chrono (no hand-rolled calendar code beyond the 400-year range extension; AGENTS.md).
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+# Foundation crates for lantern-gpu-wgpu. The versions match the ones the app repos already pin.
+pollster = "0.4"
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(lantern_pdfkit_unicode_fixtures)"] }
+
+[workspace.lints.cargo]
+unused_workspace_dependencies = "allow"
+
+[workspace.lints.clippy]
+cognitive_complexity = "deny"
+too_many_arguments = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+
+[patch.crates-io]
+krilla = { path = "vendor/krilla" }
+
+hayro = { path = "vendor/hayro" }
+hayro-interpret = { path = "vendor/hayro-interpret" }
+hayro-syntax = { path = "vendor/hayro-syntax" }
+hayro-jbig2 = { path = "vendor/hayro-jbig2" }
+hayro-cmap = { path = "vendor/hayro-cmap" }
+hayro-postscript = { path = "vendor/hayro-postscript" }
+linesweeper = { path = "vendor/linesweeper" }
+vello_common = { path = "vendor/vello_common" }
+vello_cpu = { path = "vendor/vello_cpu" }
+skrifa = { path = "vendor/skrifa" }
+kurbo = { path = "vendor/kurbo" }
+ecolor = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+emath = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+epaint = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+epaint_default_fonts = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+egui = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+egui-winit = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+egui-wgpu = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+egui_glow = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+egui_kittest = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+eframe = { git = "https://github.com/Bluetwinklez/lantern-egui.git", rev = "2da7669a890e05cd2e8d080c9bd988605d77bbe5" }
+# egui-winit at the egui rev above calls `with_tool_window`, which this winit rev adds. Move the two
+# pins together; lantern::egui_fork::{WINIT_GIT, WINIT_REV} must equal this entry.
+winit ={ git = "https://github.com/Bluetwinklez/lantern-winit.git", rev = "7196c26169aa31f0a7d94883e6c15570d87c7a1b" }
+
+# symphonia's FLAC decoder restores LPC samples as `residual + (prediction as i32)`. In a valid
+# 32-bit stream the prediction can leave the i32 range while the sum does not, so a debug build
+# panics where a release build wraps to the right sample. Apps that decode 32-bit FLAC through
+# lantern-audio's `decode` need the same override in their own workspace.
+[profile.dev.package.symphonia-bundle-flac]
+overflow-checks = false
+
+# Codec hot loops: the oracle and conformance tests of a debug build take minutes below opt-level 3.
+[profile.dev.package.lantern-video]
+opt-level = 3
+
+# The object-stream parser follows nesting 384 levels deep: unoptimised, its frames overflow the
+# 2 MiB stack of a test thread. The apps this reader came from build their crates at this level.
+[profile.dev.package.lantern-affinity]
+opt-level = 1

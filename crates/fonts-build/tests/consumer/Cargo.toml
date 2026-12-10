@@ -1,0 +1,27 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-fonts-build-consumer"
+description = "Test crate: a build.rs that embeds the lantern-fonts-build fixture the way an app does."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+lantern-fonts-build = { path = "../.." }
+
+[build-dependencies]
+lantern-fonts-build = { path = "../.." }
+
+[lints]
+workspace = true
+
+# Files of other crates that this crate's build or tests read. CI selects this crate's tests
+# when one of them changes (lantern-common-actions' select-platforms).
+[package.metadata.lantern]
+reads = [
+    "crates/fonts-build/tests/fixture/lantern-fonts",
+    "crates/fonts-build/tests/fixture/subset/Tiny-glyf.ttf",
+]

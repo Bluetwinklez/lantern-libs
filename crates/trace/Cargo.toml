@@ -1,0 +1,24 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-trace"
+description = "Raster to vector tracing into lantern-geom's PathData: quantise, boundary follow, polygon, Bézier fit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-geom = { workspace = true }
+kurbo = { workspace = true }
+lantern-image-codecs = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+# Test fixtures only: the JPEG-block test needs the block artifacts of the encoder it was tuned on.
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
