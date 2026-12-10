@@ -1,0 +1,17 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-gpu-providers"
+description = "Shared GpuProvider implementations (composite, readback, …) — no app deps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-gpu = { workspace = true }
+
+[dev-dependencies]
+lantern-gpu-null = { workspace = true }

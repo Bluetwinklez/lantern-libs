@@ -1,0 +1,44 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-draw"
+description = "Vector and shape tools for Lantern apps: gradient editing, pen, stroke, shapes, crop, free transform, measure, symmetry and brush presets."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# screen tests in tests/it.
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "lantern-ui/suite", "lantern-color-ui/suite"]
+default = []
+# The tool widgets (`lantern_draw::ui`).
+ui = ["dep:lantern-behavior", "dep:lantern-keymap", "dep:lantern-ui", "dep:egui", "dep:lantern-color-ui", "lantern-color-ui/ui", "dep:lantern-settings", "dep:serde_json"]
+# The widgets' stories and trials (`tests/it`).
+screen-testing = ["ui", "lantern-ui/testing", "lantern-color-ui/screen-testing"]
+
+[dependencies]
+lantern-behavior = { workspace = true, optional = true }
+lantern-color-ui = { workspace = true, optional = true }
+lantern-host = { workspace = true }
+lantern-i18n = { workspace = true }
+lantern-keymap = { workspace = true, optional = true }
+lantern-settings = { workspace = true, optional = true }
+lantern-theme = { workspace = true }
+lantern-ui = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+kurbo = { workspace = true, features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+lantern-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
