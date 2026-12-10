@@ -102,7 +102,7 @@ fn rejects_traversal_and_case_collisions() {
     for (name, files) in [
         ("traversal.zip", vec![("../escape.exe", b"bad".as_slice())]),
         ("colon.zip", vec![("data:stream", b"bad".as_slice())]),
-        ("duplicate.zip", vec![("Lantern Photo.exe", b"one".as_slice()), ("lantern-photo.exe", b"two".as_slice())]),
+        ("duplicate.zip", vec![("Lantern-Photo.exe", b"one".as_slice()), ("lantern-photo.exe", b"two".as_slice())]),
     ] {
         let zip = archive(dir.path(), name, &files);
         let output = dir.path().join(name.replace('.', "-"));

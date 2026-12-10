@@ -113,7 +113,7 @@ fn recognises_appimage_names_conservatively() {
     assert_eq!(v("lantern-pdf-0.3.0-rc.1-linux-x86_64.AppImage"), Some(Some("0.3.0-rc.1".into())));
     // Gear Lever's rename, and a plain rename by hand.
     assert_eq!(v("lantern-pdf.appimage"), Some(None));
-    assert_eq!(v("LanternPdf.AppImage"), Some(None));
+    assert_eq!(v("Lantern-PDF.AppImage"), Some(None));
     for other in [
         "lantern-pdf-0.3.0-linux-x86_64.AppImage.zsync",
         "lantern-pdf-0.3.0-linux-x86_64.deb",

@@ -193,12 +193,11 @@ pub(crate) mod remote_url_tests {
         assert!(is_lantern_remote("lantern-oci", "lantern-oci\toci+https://github.com/Bluetwinklez/lantern\n"));
         assert!(is_lantern_remote("custom", "custom\toci+https://github.com/Bluetwinklez/lantern\n"));
         for url in [
-            "oci+https://github.com/Bluetwinklez/lantern",
-            "oci+https://github.com/Bluetwinklez/lantern",
-            "oci+https://github.com/Bluetwinklez/lantern",
+            "oci+https://github.com/Bluetwinklez/lantern-pdf",
+            "oci+https://github.com/Bluetwinklez/lantern.evil",
+            "oci+https://github.com.evil/Bluetwinklez/lantern",
             "https://github.com/Bluetwinklez/lantern",
-            "https://github.com/Bluetwinklez/lantern",
-            "https://github.com/Bluetwinklez/lantern",
+            "https://example.com/other",
         ] {
             assert!(!is_lantern_remote("custom", &format!("custom\t{url}")));
         }

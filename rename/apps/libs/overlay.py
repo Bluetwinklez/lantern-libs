@@ -13,3 +13,20 @@ def apply(t, _forms):
               "when this window was started with the --control option.")
     t.replace(words, '"Off: turn on AI agents in Lantern › Settings › AI agents.";',
               '"Off: start the app with --control to let AI agents connect.";')
+
+    # Test data the rename can't keep meaningful: variants that collapsed into one string, and
+    # names that were only a case collision while display and file name were the same word.
+    t.replace("crates/update/src/detect/tests.rs", 'v("LanternPdf.AppImage")', 'v("Lantern-PDF.AppImage")')
+    t.replace("crates/update/src/portable/tests.rs", '("Lantern Photo.exe", b"one"', '("Lantern-Photo.exe", b"one"')
+    packages = "crates/update/src/packages.rs"
+    text = t.read(packages)
+    head, sep, tail = text.partition("        for url in [\n")
+    if sep:
+        _, sep2, rest = tail.partition("        ] {\n")
+        assert sep2, "remote url test moved"
+        t.write(packages, head + sep + '''            "oci+https://github.com/Bluetwinklez/lantern-pdf",
+            "oci+https://github.com/Bluetwinklez/lantern.evil",
+            "oci+https://github.com.evil/Bluetwinklez/lantern",
+            "https://github.com/Bluetwinklez/lantern",
+            "https://example.com/other",
+''' + sep2 + rest)
