@@ -51,6 +51,13 @@ PROTECTED = [
     r"%PdfCraft(?![A-Za-z])",
     r"pdfcraft:keys",
     r"xmlns:pdfcraft",
+    # markers the libraries write into DOCX, PPTX, PDF and AAF files
+    r"urn:wordcraft:[A-Za-z0-9_.:-]+",
+    r"urn:deckcraft:[A-Za-z0-9_.:-]+",
+    r"(?<![\w/-])wordcraft:(?=[a-z?\"])(?!:)",
+    r"deckcraft-(?:table-style|comment)",
+    r"vectorcraft-editing[.]vectorcraft",
+    r"FilmCraft Effect",
     r"https://github\.com/storytold/pdfcraft#xfdf",
     r"PrintCraft (?:Test|Tests)(?![A-Za-z])",
 ]
@@ -215,9 +222,10 @@ FILE_EXT = r"(?:exe|lnk|log|tsv|png|ico|icns|desktop|json|svg|wxs|wxi|msi|ron|to
 # Where code needs an identifier, not a file name: dotted keys ("lantern_pdf.page_split", a
 # framework rule), log filters and targets, which name Rust module paths.
 IDENT_STRINGS = [
+    re.compile(rf'(?<=[{{])lantern-({APPS})(?=[}}:])'),  # a format-string argument
     re.compile(rf'(?<=io[.]github[.]bluetwinklez[.])lantern-({APPS})(?=[.]nightly)'),
     re.compile(rf'(?<=")lantern-({APPS})(?=\.(?!{FILE_EXT})[a-z_])'),
-    re.compile(rf'(?<![-.\w])lantern-({APPS})(?=\*|=[a-z]{{3,5}}\b)'),
+    re.compile(rf'(?<![-.\w])lantern-({APPS})(?=\*|\s*=(?!=))'),
     re.compile(rf'(?:(?<=level_for\(")|(?<=target: ")|(?<=target\("))lantern-({APPS})(?![\w-])'),
 ]
 
@@ -267,6 +275,9 @@ def new_name(name):
     if KEEP_NAMES.match(name):
         return name
     code = name.endswith(".rs")
+    native = re.search(rf"[.](?:{APPS})craft$", name, re.I)
+    if native:  # a document in the app's own format keeps its extension
+        return new_name(name[: native.start()]) + native.group(0) if name[: native.start()] else name
     return rewrite(name, code=code).replace(" ", "-")
 
 
