@@ -1,0 +1,17 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-markdown"
+description = "Markdown read and written: a CommonMark subset with GitHub tables and strikethrough, to and from the lantern-flow model and a lantern-wordmodel Document."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-flow = { workspace = true }
+lantern-html = { workspace = true }
+lantern-wordmodel = { workspace = true }

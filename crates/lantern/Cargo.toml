@@ -1,0 +1,1024 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+autotests = false
+name = "lantern"
+description = "The lantern libraries in one dependency: one feature per crate, `ui` for their egui side"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lantern-behavior = { workspace = true }
+lantern-host = { workspace = true }
+lantern-i18n = { workspace = true }
+lantern-theme = { workspace = true }
+egui = { workspace = true, optional = true }
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+lantern-ai-core = { workspace = true, optional = true }
+lantern-atomic = { workspace = true, optional = true }
+lantern-audio = { workspace = true, optional = true }
+lantern-automation = { workspace = true, optional = true }
+lantern-browse = { workspace = true, optional = true }
+lantern-cms = { workspace = true, optional = true }
+lantern-color = { workspace = true, optional = true }
+lantern-color-ui = { workspace = true, optional = true }
+lantern-crw = { workspace = true, optional = true }
+lantern-dialogs = { workspace = true, optional = true }
+lantern-doc = { workspace = true, optional = true }
+lantern-docpath = { workspace = true, optional = true }
+lantern-draw = { workspace = true, optional = true }
+lantern-ecproj-format = { workspace = true, optional = true }
+lantern-font-catalog = { workspace = true, optional = true }
+lantern-font-manager = { workspace = true, optional = true }
+lantern-font-store = { workspace = true, optional = true }
+lantern-font-subset = { workspace = true, optional = true }
+lantern-imaging = { workspace = true, optional = true }
+lantern-jpeg = { workspace = true, optional = true }
+lantern-keymap = { workspace = true, optional = true }
+lantern-layers = { workspace = true, optional = true }
+lantern-media = { workspace = true, optional = true }
+lantern-menu = { workspace = true, optional = true }
+lantern-pcraft-format = { workspace = true, optional = true }
+lantern-pdfkit = { workspace = true, optional = true }
+lantern-platform = { workspace = true, optional = true }
+lantern-prepress = { workspace = true, optional = true }
+lantern-pages = { workspace = true, optional = true }
+lantern-print = { workspace = true, optional = true }
+lantern-proof = { workspace = true, optional = true }
+lantern-quit = { workspace = true, optional = true }
+lantern-settings = { workspace = true, optional = true }
+lantern-review = { workspace = true, optional = true }
+lantern-table = { workspace = true, optional = true }
+lantern-text = { workspace = true, optional = true }
+lantern-timeline = { workspace = true, optional = true }
+lantern-theme-editor = { workspace = true, optional = true }
+lantern-theme-store = { workspace = true, optional = true }
+lantern-update = { workspace = true, optional = true }
+lantern-lantern-vector-format = { workspace = true, optional = true }
+lantern-web-api = { workspace = true, optional = true }
+lantern-web-host = { workspace = true, optional = true }
+lantern-window = { workspace = true, optional = true }
+lantern-ui = { workspace = true, optional = true }
+lantern-aaf = { workspace = true, optional = true }
+lantern-aep = { workspace = true, optional = true }
+lantern-affinity = { workspace = true, optional = true }
+lantern-android-res = { workspace = true, optional = true }
+lantern-assuan = { workspace = true, optional = true }
+lantern-captions = { workspace = true, optional = true }
+lantern-cdr = { workspace = true, optional = true }
+lantern-cfb = { workspace = true, optional = true }
+lantern-codepage = { workspace = true, optional = true }
+lantern-crs = { workspace = true, optional = true }
+lantern-csv = { workspace = true, optional = true }
+lantern-dav = { workspace = true, optional = true }
+lantern-lantern-design-format = { workspace = true, optional = true }
+lantern-doc-binary = { workspace = true, optional = true }
+lantern-document-bundle = { workspace = true, optional = true }
+lantern-docx = { workspace = true, optional = true }
+lantern-dpx = { workspace = true, optional = true }
+lantern-drawingml = { workspace = true, optional = true }
+lantern-dwg = { workspace = true, optional = true }
+lantern-dxf = { workspace = true, optional = true }
+lantern-eps = { workspace = true, optional = true }
+lantern-epub = { workspace = true, optional = true }
+lantern-ews = { workspace = true, optional = true }
+lantern-exr = { workspace = true, optional = true }
+lantern-figfile = { workspace = true, optional = true }
+lantern-lantern-fig-format = { workspace = true, optional = true }
+lantern-figma-rest = { workspace = true, optional = true }
+lantern-file-formats = { workspace = true, optional = true }
+lantern-file-import = { workspace = true, optional = true }
+lantern-flags = { workspace = true, optional = true }
+lantern-flow = { workspace = true, optional = true }
+lantern-gainmap = { workspace = true, optional = true }
+lantern-gcode = { workspace = true, optional = true }
+lantern-gif = { workspace = true, optional = true }
+lantern-hdr = { workspace = true, optional = true }
+lantern-heif = { workspace = true, optional = true }
+lantern-html = { workspace = true, optional = true }
+lantern-ical = { workspace = true, optional = true }
+lantern-idml = { workspace = true, optional = true }
+lantern-indd = { workspace = true, optional = true }
+lantern-jmap = { workspace = true, optional = true }
+lantern-kiwi = { workspace = true, optional = true }
+lantern-kra = { workspace = true, optional = true }
+lantern-latex = { workspace = true, optional = true }
+lantern-lottie = { workspace = true, optional = true }
+lantern-markdown = { workspace = true, optional = true }
+lantern-materialx = { workspace = true, optional = true }
+lantern-math = { workspace = true, optional = true }
+lantern-mesh = { workspace = true, optional = true }
+lantern-metadata = { workspace = true, optional = true }
+lantern-metafile = { workspace = true, optional = true }
+lantern-midi = { workspace = true, optional = true }
+lantern-mime = { workspace = true, optional = true }
+lantern-odf = { workspace = true, optional = true }
+lantern-ods = { workspace = true, optional = true }
+lantern-offcrypto = { workspace = true, optional = true }
+lantern-opc = { workspace = true, optional = true }
+lantern-openpgp = { workspace = true, optional = true }
+lantern-ora = { workspace = true, optional = true }
+lantern-pcraft-bundle = { workspace = true, optional = true }
+lantern-pdn = { workspace = true, optional = true }
+lantern-penpot = { workspace = true, optional = true }
+lantern-pkcs7 = { workspace = true, optional = true }
+lantern-plotter = { workspace = true, optional = true }
+lantern-png = { workspace = true, optional = true }
+lantern-pptx = { workspace = true, optional = true }
+lantern-prc = { workspace = true, optional = true }
+lantern-psd = { workspace = true, optional = true }
+lantern-pst = { workspace = true, optional = true }
+lantern-raster-codecs = { workspace = true, optional = true }
+lantern-raw = { workspace = true, optional = true }
+lantern-rtf = { workspace = true, optional = true }
+lantern-scraft-format = { workspace = true, optional = true }
+lantern-sf2 = { workspace = true, optional = true }
+lantern-sheet = { workspace = true, optional = true }
+lantern-silhouette-studio = { workspace = true, optional = true }
+lantern-sketch = { workspace = true, optional = true }
+lantern-stencilcraft-document = { workspace = true, optional = true }
+lantern-stencilcraft-format = { workspace = true, optional = true }
+lantern-stream-codecs = { workspace = true, optional = true }
+lantern-svg = { workspace = true, optional = true }
+lantern-tga = { workspace = true, optional = true }
+lantern-tiff = { workspace = true, optional = true }
+lantern-tracked = { workspace = true, optional = true }
+lantern-time = { workspace = true, optional = true }
+lantern-vcard = { workspace = true, optional = true }
+lantern-vectordrawable = { workspace = true, optional = true }
+lantern-video = { workspace = true, optional = true }
+lantern-webp = { workspace = true, optional = true }
+lantern-wordmodel = { workspace = true, optional = true }
+lantern-xcf = { workspace = true, optional = true }
+lantern-xls = { workspace = true, optional = true }
+lantern-xlsx = { workspace = true, optional = true }
+lantern-xml = { workspace = true, optional = true }
+lantern-y4m = { workspace = true, optional = true }
+lantern-zip = { workspace = true, optional = true }
+lantern-anicraft-format = { workspace = true, optional = true }
+lantern-ber = { workspace = true, optional = true }
+lantern-control-protocol = { workspace = true, optional = true }
+lantern-lantern-deck-format = { workspace = true, optional = true }
+lantern-fcproj-format = { workspace = true, optional = true }
+lantern-lantern-grid-format = { workspace = true, optional = true }
+lantern-gzip = { workspace = true, optional = true }
+lantern-http-url = { workspace = true, optional = true }
+lantern-image-codecs = { workspace = true, optional = true }
+lantern-jsonrpc = { workspace = true, optional = true }
+lantern-jxl = { workspace = true, optional = true }
+lantern-mcmat = { workspace = true, optional = true }
+lantern-mcp = { workspace = true, optional = true }
+lantern-plist = { workspace = true, optional = true }
+lantern-proto = { workspace = true, optional = true }
+lantern-ps = { workspace = true, optional = true }
+lantern-shx = { workspace = true, optional = true }
+lantern-smime = { workspace = true, optional = true }
+lantern-tcraft = { workspace = true, optional = true }
+lantern-texture = { workspace = true, optional = true }
+lantern-usd = { workspace = true, optional = true }
+lantern-xfl = { workspace = true, optional = true }
+lantern-elf = { workspace = true, optional = true }
+lantern-format = { workspace = true, optional = true }
+lantern-macho = { workspace = true, optional = true }
+lantern-mcp-server = { workspace = true, optional = true }
+lantern-pe = { workspace = true, optional = true }
+lantern-sniff = { workspace = true, optional = true }
+lantern-tar = { workspace = true, optional = true }
+lantern-ai = { workspace = true, optional = true }
+lantern-control = { workspace = true, optional = true }
+lantern-dds = { workspace = true, optional = true }
+lantern-frame = { workspace = true, optional = true }
+lantern-ipc = { workspace = true, optional = true }
+lantern-media-source = { workspace = true, optional = true }
+lantern-palette = { workspace = true, optional = true }
+lantern-press-print = { workspace = true, optional = true }
+lantern-score = { workspace = true, optional = true }
+lantern-ssip = { workspace = true, optional = true }
+lantern-cloud = { workspace = true, optional = true }
+lantern-cloud-local = { workspace = true, optional = true }
+lantern-cloud-ui = { workspace = true, optional = true }
+lantern-har = { workspace = true, optional = true }
+lantern-java-class = { workspace = true, optional = true }
+lantern-jsonc = { workspace = true, optional = true }
+lantern-pcap = { workspace = true, optional = true }
+lantern-sourcemap = { workspace = true, optional = true }
+lantern-wasm = { workspace = true, optional = true }
+lantern-xfdf = { workspace = true, optional = true }
+lantern-color-transform = { workspace = true, optional = true }
+lantern-develop = { workspace = true, optional = true }
+lantern-develop-model = { workspace = true, optional = true }
+lantern-dex = { workspace = true, optional = true }
+lantern-esign = { workspace = true, optional = true }
+lantern-evm = { workspace = true, optional = true }
+lantern-geom = { workspace = true, optional = true }
+lantern-suite-account = { workspace = true, optional = true }
+lantern-xfa = { workspace = true, optional = true }
+lantern-gpu = { workspace = true, optional = true }
+lantern-gpu-null = { workspace = true, optional = true }
+lantern-gpu-providers = { workspace = true, optional = true }
+lantern-gpu-wgpu = { workspace = true, optional = true }
+lantern-ipp = { workspace = true, optional = true }
+lantern-ppt-binary = { workspace = true, optional = true }
+lantern-sqlite = { workspace = true, optional = true }
+lantern-audio-dsp = { workspace = true, optional = true }
+lantern-sbs = { workspace = true, optional = true }
+
+[features]
+ui = [
+    "dep:lantern-ui",
+    "dep:egui",
+    "lantern-automation?/ui",
+    "lantern-browse?/ui",
+    "lantern-color-ui?/ui",
+    "lantern-dialogs?/ui",
+    "lantern-draw?/ui",
+    "lantern-font-manager?/ui",
+    "lantern-host/ui",
+    "lantern-imaging?/ui",
+    "lantern-pages?/ui",
+    "lantern-print?/ui",
+    "lantern-quit?/ui",
+    "lantern-review?/ui",
+    "lantern-table?/ui",
+    "lantern-text?/ui",
+    "lantern-theme-store?/ui",
+    "lantern-timeline?/ui",
+    "lantern-update?/ui",
+    "lantern-window?/ui",
+]
+screen-testing = [
+    "ui",
+    "lantern-ui/testing",
+    "lantern-automation?/screen-testing",
+    "lantern-browse?/screen-testing",
+    "lantern-color-ui?/screen-testing",
+    "lantern-dialogs?/screen-testing",
+    "lantern-draw?/screen-testing",
+    "lantern-font-manager?/screen-testing",
+    "lantern-imaging?/screen-testing",
+    "lantern-layers?/screen-testing",
+    "lantern-menu?/screen-testing",
+    "lantern-pages?/screen-testing",
+    "lantern-print?/screen-testing",
+    "lantern-review?/screen-testing",
+    "lantern-table?/screen-testing",
+    "lantern-text?/screen-testing",
+    "lantern-theme-editor?/screen-testing",
+    "lantern-theme-store?/screen-testing",
+    "lantern-timeline?/screen-testing",
+    "lantern-update?/screen-testing",
+]
+suite = [
+    "screen-testing",
+    "lantern-ui/suite",
+    "lantern-automation?/suite",
+    "lantern-browse?/suite",
+    "lantern-color-ui?/suite",
+    "lantern-dialogs?/suite",
+    "lantern-draw?/suite",
+    "lantern-font-manager?/suite",
+    "lantern-imaging?/suite",
+    "lantern-layers?/suite",
+    "lantern-menu?/suite",
+    "lantern-pages?/suite",
+    "lantern-print?/suite",
+    "lantern-review?/suite",
+    "lantern-table?/suite",
+    "lantern-text?/suite",
+    "lantern-theme-editor?/suite",
+    "lantern-theme-store?/suite",
+    "lantern-timeline?/suite",
+    "lantern-update?/suite",
+]
+aaf = ["dep:lantern-aaf"]
+
+aep = ["dep:lantern-aep"]
+
+affinity = ["dep:lantern-affinity"]
+affinity-synth = ["affinity", "lantern-affinity/synth"]
+
+ai = ["dep:lantern-ai"]
+ai-local = ["ai", "lantern-ai/local"]
+
+ai-core = ["dep:lantern-ai-core"]
+
+android-res = ["dep:lantern-android-res"]
+
+anicraft-format = ["dep:lantern-anicraft-format"]
+
+assuan = ["dep:lantern-assuan"]
+
+atomic = ["dep:lantern-atomic"]
+
+audio = ["dep:lantern-audio"]
+audio-aac-decode = ["audio", "lantern-audio/aac-decode"]
+audio-aac-encode = ["audio", "lantern-audio/aac-encode"]
+audio-ac3-decode = ["audio", "lantern-audio/ac3-decode"]
+audio-ac3-encode = ["audio", "lantern-audio/ac3-encode"]
+audio-adpcm = ["audio", "lantern-audio/adpcm"]
+audio-alac-decode = ["audio", "lantern-audio/alac-decode"]
+audio-alac-encode = ["audio", "lantern-audio/alac-encode"]
+audio-decode = ["audio", "lantern-audio/decode"]
+audio-decode-native = ["audio", "lantern-audio/decode-native"]
+audio-dsd = ["audio", "lantern-audio/dsd"]
+audio-eac3-encode = ["audio", "lantern-audio/eac3-encode"]
+audio-encode = ["audio", "lantern-audio/encode"]
+audio-flac-decode = ["audio", "lantern-audio/flac-decode"]
+audio-flac-encode = ["audio", "lantern-audio/flac-encode"]
+audio-g722 = ["audio", "lantern-audio/g722"]
+audio-g726 = ["audio", "lantern-audio/g726"]
+audio-gsm = ["audio", "lantern-audio/gsm"]
+audio-gsm-decode = ["audio", "lantern-audio/gsm-decode"]
+audio-gsm-encode = ["audio", "lantern-audio/gsm-encode"]
+audio-lossless-encode = ["audio", "lantern-audio/lossless-encode"]
+audio-mp3-decode = ["audio", "lantern-audio/mp3-decode"]
+audio-mp3-encode = ["audio", "lantern-audio/mp3-encode"]
+audio-mpa-decode = ["audio", "lantern-audio/mpa-decode"]
+audio-mpa-encode = ["audio", "lantern-audio/mpa-encode"]
+audio-opus-decode = ["audio", "lantern-audio/opus-decode"]
+audio-opus-encode = ["audio", "lantern-audio/opus-encode"]
+audio-pcm-encode = ["audio", "lantern-audio/pcm-encode"]
+audio-peaks = ["audio", "lantern-audio/peaks"]
+audio-qoa = ["audio", "lantern-audio/qoa"]
+audio-qoa-decode = ["audio", "lantern-audio/qoa-decode"]
+audio-qoa-encode = ["audio", "lantern-audio/qoa-encode"]
+audio-rayon = ["audio", "lantern-audio/rayon"]
+audio-sbc = ["audio", "lantern-audio/sbc"]
+audio-serde = ["audio", "lantern-audio/serde"]
+audio-symphonia = ["audio", "lantern-audio/symphonia"]
+audio-vmd-decode = ["audio", "lantern-audio/vmd-decode"]
+audio-vorbis-decode = ["audio", "lantern-audio/vorbis-decode"]
+audio-vorbis-encode = ["audio", "lantern-audio/vorbis-encode"]
+
+audio-dsp = ["dep:lantern-audio-dsp"]
+
+automation = ["dep:lantern-automation", "keymap"]
+automation-agents = ["automation", "lantern-automation/agents"]
+
+ber = ["dep:lantern-ber"]
+
+browse = ["dep:lantern-browse"]
+
+captions = ["dep:lantern-captions"]
+captions-mov-text = ["captions", "lantern-captions/mov-text"]
+
+cdr = ["dep:lantern-cdr"]
+cdr-synth = ["cdr", "lantern-cdr/synth"]
+
+cfb = ["dep:lantern-cfb"]
+
+cloud = ["dep:lantern-cloud"]
+
+cloud-local = ["dep:lantern-cloud-local"]
+
+cloud-ui = ["dep:lantern-cloud-ui"]
+cloud-ui-cloud = ["cloud-ui", "lantern-cloud-ui/cloud"]
+cloud-ui-esign = ["cloud-ui", "lantern-cloud-ui/esign"]
+cloud-ui-share = ["cloud-ui", "lantern-cloud-ui/share"]
+
+cms = ["dep:lantern-cms"]
+
+codepage = ["dep:lantern-codepage"]
+
+color = ["dep:lantern-color"]
+
+color-transform = ["dep:lantern-color-transform"]
+
+color-ui = ["dep:lantern-color-ui", "keymap", "settings", "window", "platform"]
+
+control = ["dep:lantern-control"]
+control-agents = ["control", "lantern-control/agents"]
+
+control-protocol = ["dep:lantern-control-protocol"]
+
+crs = ["dep:lantern-crs"]
+
+crw = ["dep:lantern-crw"]
+
+csv = ["dep:lantern-csv"]
+
+dav = ["dep:lantern-dav"]
+
+dds = ["dep:lantern-dds"]
+dds-parallel = ["dds", "lantern-dds/parallel"]
+
+lantern-deck-format = ["dep:lantern-lantern-deck-format"]
+
+lantern-design-format = ["dep:lantern-lantern-design-format"]
+
+develop = ["dep:lantern-develop"]
+
+develop-model = ["dep:lantern-develop-model"]
+
+dex = ["dep:lantern-dex"]
+
+dialogs = ["dep:lantern-dialogs", "browse"] # native only: rfd's folder picker and file paths
+
+doc = ["dep:lantern-doc"]
+doc-pcraft-pixels = ["doc", "lantern-doc/pcraft-pixels"]
+
+doc-binary = ["dep:lantern-doc-binary"]
+
+docpath = ["dep:lantern-docpath"]
+
+document-bundle = ["dep:lantern-document-bundle"]
+
+docx = ["dep:lantern-docx"]
+
+dpx = ["dep:lantern-dpx"]
+
+draw = ["dep:lantern-draw", "keymap", "color-ui", "settings"]
+
+drawingml = ["dep:lantern-drawingml"]
+
+dwg = ["dep:lantern-dwg"]
+
+dxf = ["dep:lantern-dxf"]
+
+ecproj-format = ["dep:lantern-ecproj-format"]
+
+elf = ["dep:lantern-elf"]
+elf-serde = ["elf", "lantern-elf/serde"]
+
+eps = ["dep:lantern-eps"]
+eps-paths = ["eps", "lantern-eps/paths"]
+
+epub = ["dep:lantern-epub"]
+
+esign = ["dep:lantern-esign"]
+
+evm = ["dep:lantern-evm"]
+
+ews = ["dep:lantern-ews"]
+
+exr = ["dep:lantern-exr"]
+exr-decode = ["exr", "lantern-exr/decode"]
+exr-zlib-inflate = ["exr", "lantern-exr/zlib-inflate"]
+
+fcproj-format = ["dep:lantern-fcproj-format"]
+
+fig = ["dep:lantern-figfile"]
+
+lantern-fig-format = ["dep:lantern-lantern-fig-format"]
+
+figma-rest = ["dep:lantern-figma-rest"]
+
+file-formats = ["dep:lantern-file-formats"]
+file-formats-affinity = ["file-formats", "lantern-file-formats/affinity"]
+file-formats-ase = ["file-formats", "lantern-file-formats/ase"]
+file-formats-avif = ["file-formats", "lantern-file-formats/avif"]
+file-formats-lantern-design = ["file-formats", "lantern-file-formats/lantern-design"]
+file-formats-heif = ["file-formats", "lantern-file-formats/heif"]
+file-formats-kra = ["file-formats", "lantern-file-formats/kra"]
+file-formats-office = ["file-formats", "lantern-file-formats/office"]
+file-formats-ora = ["file-formats", "lantern-file-formats/ora"]
+file-formats-pcraft = ["file-formats", "lantern-file-formats/pcraft"]
+file-formats-pdf = ["file-formats", "lantern-file-formats/pdf"]
+file-formats-pdn = ["file-formats", "lantern-file-formats/pdn"]
+file-formats-plotter = ["file-formats", "lantern-file-formats/plotter"]
+file-formats-psd = ["file-formats", "lantern-file-formats/psd"]
+file-formats-raster-codecs = ["file-formats", "lantern-file-formats/raster-codecs"]
+file-formats-raw = ["file-formats", "lantern-file-formats/raw"]
+file-formats-stencilcraft = ["file-formats", "lantern-file-formats/stencilcraft"]
+file-formats-svg = ["file-formats", "lantern-file-formats/svg"]
+file-formats-xcf = ["file-formats", "lantern-file-formats/xcf"]
+
+file-import = ["dep:lantern-file-import"]
+
+flags = ["dep:lantern-flags"]
+
+flow = ["dep:lantern-flow"]
+
+font-catalog = ["dep:lantern-font-catalog"]
+font-catalog-system = ["font-catalog", "lantern-font-catalog/system"]
+
+font-manager = ["dep:lantern-font-manager"]
+
+font-store = ["dep:lantern-font-store"]
+font-store-bundled-index = ["font-store", "lantern-font-store/bundled-index"]
+
+font-subset = ["dep:lantern-font-subset"] # native only: HarfBuzz's C++ builds with the target's C++ compiler
+
+format = ["dep:lantern-format"]
+
+frame = ["dep:lantern-frame"]
+
+gainmap = ["dep:lantern-gainmap"]
+
+gcode = ["dep:lantern-gcode"]
+
+geom = ["dep:lantern-geom"]
+
+gif = ["dep:lantern-gif"]
+gif-frames = ["gif", "lantern-gif/frames"]
+
+gpu = ["dep:lantern-gpu"]
+gpu-startup = ["gpu", "lantern-gpu/startup"]
+
+gpu-null = ["dep:lantern-gpu-null"]
+
+gpu-providers = ["dep:lantern-gpu-providers"]
+
+gpu-wgpu = ["dep:lantern-gpu-wgpu"]
+gpu-wgpu-adapter-probe = ["gpu-wgpu", "lantern-gpu-wgpu/adapter-probe"]
+gpu-wgpu-native-dx12 = ["gpu-wgpu", "lantern-gpu-wgpu/native-dx12"]
+gpu-wgpu-native-gles = ["gpu-wgpu", "lantern-gpu-wgpu/native-gles"]
+gpu-wgpu-native-metal = ["gpu-wgpu", "lantern-gpu-wgpu/native-metal"]
+gpu-wgpu-native-vulkan = ["gpu-wgpu", "lantern-gpu-wgpu/native-vulkan"]
+
+lantern-grid-format = ["dep:lantern-lantern-grid-format"]
+
+gzip = ["dep:lantern-gzip"]
+
+har = ["dep:lantern-har"]
+
+hdr = ["dep:lantern-hdr"]
+
+heif = ["dep:lantern-heif"]
+heif-decode = ["heif", "lantern-heif/decode"]
+heif-metadata = ["heif", "lantern-heif/metadata"]
+heif-test-support = ["heif", "lantern-heif/test-support"]
+heif-testdata = ["heif", "lantern-heif/testdata"]
+
+html = ["dep:lantern-html"]
+html-flow = ["html", "lantern-html/flow"]
+html-standalone = ["html", "lantern-html/standalone"]
+
+http-url = ["dep:lantern-http-url"]
+
+i18n-collate = ["lantern-i18n/collate"]
+
+ical = ["dep:lantern-ical"]
+
+idml = ["dep:lantern-idml"]
+
+image-codecs = ["dep:lantern-image-codecs"]
+image-codecs-avif = ["image-codecs", "lantern-image-codecs/avif"]
+image-codecs-avif-decode = ["image-codecs", "lantern-image-codecs/avif-decode"]
+image-codecs-corpus = ["image-codecs", "lantern-image-codecs/corpus"]
+image-codecs-heif = ["image-codecs", "lantern-image-codecs/heif"]
+image-codecs-jxl = ["image-codecs", "lantern-image-codecs/jxl"]
+image-codecs-sgi = ["image-codecs", "lantern-image-codecs/sgi"]
+image-codecs-sunraster = ["image-codecs", "lantern-image-codecs/sunraster"]
+image-codecs-threads = ["image-codecs", "lantern-image-codecs/threads"]
+
+imaging = ["dep:lantern-imaging", "color-ui", "keymap"]
+
+indd = ["dep:lantern-indd"]
+
+ipc = ["dep:lantern-ipc"]
+
+ipp = ["dep:lantern-ipp"]
+
+java-class = ["dep:lantern-java-class"]
+
+jmap = ["dep:lantern-jmap"]
+
+jpeg = ["dep:lantern-jpeg"]
+jpeg-parallel = ["jpeg", "lantern-jpeg/parallel"]
+
+jsonc = ["dep:lantern-jsonc"]
+
+jsonrpc = ["dep:lantern-jsonrpc"]
+jsonrpc-async-lines = ["jsonrpc", "lantern-jsonrpc/async-lines"]
+
+jxl = ["dep:lantern-jxl"]
+jxl-decode = ["jxl", "lantern-jxl/decode"]
+jxl-encode = ["jxl", "lantern-jxl/encode"]
+
+keymap = ["dep:lantern-keymap"]
+keymap-egui = ["keymap", "lantern-keymap/egui"]
+
+kiwi = ["dep:lantern-kiwi"]
+
+kra = ["dep:lantern-kra"]
+
+latex = ["dep:lantern-latex"]
+
+layers = ["dep:lantern-layers"]
+
+lottie = ["dep:lantern-lottie"]
+
+macho = ["dep:lantern-macho"]
+macho-serde = ["macho", "lantern-macho/serde"]
+
+markdown = ["dep:lantern-markdown"]
+
+materialx = ["dep:lantern-materialx"]
+
+math = ["dep:lantern-math"]
+
+mcmat = ["dep:lantern-mcmat"]
+
+mcp = ["dep:lantern-mcp"]
+
+mcp-server = ["dep:lantern-mcp-server"]
+
+media = ["dep:lantern-media"]
+media-avi = ["media", "lantern-media/avi"]
+media-bitstream = ["media", "lantern-media/bitstream"]
+media-isobmff = ["media", "lantern-media/isobmff"]
+media-matroska = ["media", "lantern-media/matroska"]
+media-mpegts = ["media", "lantern-media/mpegts"]
+media-mxf = ["media", "lantern-media/mxf"]
+media-ogg = ["media", "lantern-media/ogg"]
+media-serde = ["media", "lantern-media/serde"]
+media-vmd = ["media", "lantern-media/vmd"]
+
+media-source = ["dep:lantern-media-source"]
+media-source-y4m = ["media-source", "lantern-media-source/y4m"]
+
+menu = ["dep:lantern-menu"]
+
+mesh = ["dep:lantern-mesh"]
+mesh-abc = ["mesh", "lantern-mesh/abc"]
+mesh-dae = ["mesh", "lantern-mesh/dae"]
+mesh-fbx = ["mesh", "lantern-mesh/fbx"]
+mesh-gltf = ["mesh", "lantern-mesh/gltf"]
+mesh-obj = ["mesh", "lantern-mesh/obj"]
+mesh-ply = ["mesh", "lantern-mesh/ply"]
+mesh-stl = ["mesh", "lantern-mesh/stl"]
+mesh-threemf = ["mesh", "lantern-mesh/threemf"]
+
+metadata = ["dep:lantern-metadata"]
+
+metafile = ["dep:lantern-metafile"]
+metafile-write = ["metafile", "lantern-metafile/write"]
+
+midi = ["dep:lantern-midi"]
+midi-serde = ["midi", "lantern-midi/serde"]
+
+mime = ["dep:lantern-mime"]
+mime-detect = ["mime", "lantern-mime/detect"]
+
+odf = ["dep:lantern-odf"]
+odf-text = ["odf", "lantern-odf/text"]
+
+ods = ["dep:lantern-ods"]
+
+offcrypto = ["dep:lantern-offcrypto"]
+
+opc = ["dep:lantern-opc"]
+opc-test-support = ["opc", "lantern-opc/test-support"]
+
+openpgp = ["dep:lantern-openpgp"]
+
+ora = ["dep:lantern-ora"]
+
+pages = ["dep:lantern-pages", "keymap", "text"]
+
+palette = ["dep:lantern-palette"]
+
+pcap = ["dep:lantern-pcap"]
+
+pcraft-bundle = ["dep:lantern-pcraft-bundle"]
+
+pcraft-format = ["dep:lantern-pcraft-format"]
+
+pdf = ["dep:lantern-pdfkit"]
+pdf-content = ["pdf", "lantern-pdfkit/content"]
+pdf-cos = ["pdf", "lantern-pdfkit/cos"]
+pdf-crypt = ["pdf", "lantern-pdfkit/crypt"]
+pdf-filters = ["pdf", "lantern-pdfkit/filters"]
+pdf-fonts = ["pdf", "lantern-pdfkit/fonts"]
+pdf-interpret = ["pdf", "lantern-pdfkit/interpret"]
+pdf-paths = ["pdf", "lantern-pdfkit/paths"]
+pdf-raster = ["pdf", "lantern-pdfkit/raster"]
+pdf-read = ["pdf", "lantern-pdfkit/read"]
+pdf-test-support = ["pdf", "lantern-pdfkit/test-support"]
+pdf-write = ["pdf", "lantern-pdfkit/write"]
+pdf-write-pdf = ["pdf", "lantern-pdfkit/write-pdf"]
+pdf-write-raster = ["pdf", "lantern-pdfkit/write-raster"]
+pdf-write-simple-text = ["pdf", "lantern-pdfkit/write-simple-text"]
+pdf-write-svg = ["pdf", "lantern-pdfkit/write-svg"]
+
+pdn = ["dep:lantern-pdn"]
+
+pe = ["dep:lantern-pe"]
+pe-serde = ["pe", "lantern-pe/serde"]
+
+penpot = ["dep:lantern-penpot"]
+
+pkcs7 = ["dep:lantern-pkcs7"]
+
+platform = ["dep:lantern-platform"]
+platform-appearance = ["platform", "lantern-platform/appearance"]
+platform-apple-events = ["platform", "lantern-platform/apple-events"]
+platform-browser = ["platform", "lantern-platform/browser"]
+platform-clipboard = ["platform", "lantern-platform/clipboard"]
+platform-clipboard-system = ["platform", "lantern-platform/clipboard-system"]
+platform-pointer = ["platform", "lantern-platform/pointer"]
+platform-screen = ["platform", "lantern-platform/screen"]
+platform-testing = ["platform", "lantern-platform/testing"]
+platform-usage = ["platform", "lantern-platform/usage"]
+
+plist = ["dep:lantern-plist"]
+
+plotter = ["dep:lantern-plotter"]
+plotter-serde = ["plotter", "lantern-plotter/serde"]
+
+png = ["dep:lantern-png"]
+
+ppt-binary = ["dep:lantern-ppt-binary"]
+
+pptx = ["dep:lantern-pptx"]
+
+prc = ["dep:lantern-prc"]
+
+prepress = ["dep:lantern-prepress"]
+prepress-flatten = ["prepress", "lantern-prepress/flatten"]
+
+press-print = ["dep:lantern-press-print"]
+
+print = ["dep:lantern-print"]
+
+proof = ["dep:lantern-proof"]
+
+proto = ["dep:lantern-proto"]
+
+ps = ["dep:lantern-ps"]
+ps-read = ["ps", "lantern-ps/read"]
+ps-write = ["ps", "lantern-ps/write"]
+
+psd = ["dep:lantern-psd"]
+psd-corpus = ["psd", "lantern-psd/corpus"]
+psd-serde = ["psd", "lantern-psd/serde"]
+psd-test-support = ["psd", "lantern-psd/test-support"]
+psd-testgen = ["psd", "lantern-psd/testgen"]
+
+pst = ["dep:lantern-pst"]
+pst-test-support = ["pst", "lantern-pst/test-support"]
+pst-test-writer = ["pst", "lantern-pst/test-writer"]
+
+quit = ["dep:lantern-quit"]
+
+raster-codecs = ["dep:lantern-raster-codecs"]
+
+raw = ["dep:lantern-raw"]
+raw-arw = ["raw", "lantern-raw/arw"]
+raw-cr2 = ["raw", "lantern-raw/cr2"]
+raw-cr3 = ["raw", "lantern-raw/cr3"]
+raw-crw = ["raw", "lantern-raw/crw"]
+raw-dng = ["raw", "lantern-raw/dng"]
+raw-erf = ["raw", "lantern-raw/erf"]
+raw-hasselblad = ["raw", "lantern-raw/hasselblad"]
+raw-jxl = ["raw", "lantern-raw/jxl"]
+raw-kodak = ["raw", "lantern-raw/kodak"]
+raw-line-dng = ["raw", "lantern-raw/line-dng"]
+raw-line-dng-threads = ["raw", "lantern-raw/line-dng-threads"]
+raw-mef = ["raw", "lantern-raw/mef"]
+raw-mrw = ["raw", "lantern-raw/mrw"]
+raw-nef = ["raw", "lantern-raw/nef"]
+raw-orf = ["raw", "lantern-raw/orf"]
+raw-pef = ["raw", "lantern-raw/pef"]
+raw-raf = ["raw", "lantern-raw/raf"]
+raw-rw2 = ["raw", "lantern-raw/rw2"]
+raw-srw = ["raw", "lantern-raw/srw"]
+
+review = ["dep:lantern-review", "keymap", "pages"]
+
+rtf = ["dep:lantern-rtf"]
+rtf-doc = ["rtf", "lantern-rtf/doc"]
+rtf-outlook = ["rtf", "lantern-rtf/outlook"]
+
+sbs = ["dep:lantern-sbs"]
+
+score = ["dep:lantern-score"]
+
+scraft-format = ["dep:lantern-scraft-format"]
+
+settings = ["dep:lantern-settings"]
+settings-testing = ["settings", "lantern-settings/testing"]
+
+sf2 = ["dep:lantern-sf2"]
+sf2-test-support = ["sf2", "lantern-sf2/test-support"]
+
+sheet = ["dep:lantern-sheet"]
+
+shx = ["dep:lantern-shx"]
+
+silhouette-studio = ["dep:lantern-silhouette-studio"]
+
+sketch = ["dep:lantern-sketch"]
+
+smime = ["dep:lantern-smime"]
+
+sniff = ["dep:lantern-sniff"]
+
+sourcemap = ["dep:lantern-sourcemap"]
+
+sqlite = ["dep:lantern-sqlite"]
+
+ssip = ["dep:lantern-ssip"]
+
+stencilcraft-document = ["dep:lantern-stencilcraft-document"]
+
+stencilcraft-format = ["dep:lantern-stencilcraft-format"]
+
+stream-codecs = ["dep:lantern-stream-codecs"]
+
+suite-account = ["dep:lantern-suite-account"]
+
+svg = ["dep:lantern-svg"]
+svg-draw = ["svg", "lantern-svg/draw"]
+svg-paths = ["svg", "lantern-svg/paths"]
+svg-tree = ["svg", "lantern-svg/tree"]
+svg-tree-core = ["svg", "lantern-svg/tree-core"]
+svg-tree-render = ["svg", "lantern-svg/tree-render"]
+svg-tree-render-system-fonts = ["svg", "lantern-svg/tree-render-system-fonts"]
+svg-tree-system-fonts = ["svg", "lantern-svg/tree-system-fonts"]
+svg-tree-text = ["svg", "lantern-svg/tree-text"]
+
+table = ["dep:lantern-table", "keymap"]
+
+tar = ["dep:lantern-tar"]
+tar-serde = ["tar", "lantern-tar/serde"]
+
+tcraft = ["dep:lantern-tcraft"]
+
+text = ["dep:lantern-text", "keymap"]
+text-afrikaans = ["text", "lantern-text/afrikaans"]
+text-albanian = ["text", "lantern-text/albanian"]
+text-all-languages = ["text", "lantern-text/all-languages"]
+text-assamese = ["text", "lantern-text/assamese"]
+text-belarusian = ["text", "lantern-text/belarusian"]
+text-bengali = ["text", "lantern-text/bengali"]
+text-bidi = ["text", "lantern-text/bidi"]
+text-bulgarian = ["text", "lantern-text/bulgarian"]
+text-burmese = ["text", "lantern-text/burmese"]
+text-catalan = ["text", "lantern-text/catalan"]
+text-croatian = ["text", "lantern-text/croatian"]
+text-czech = ["text", "lantern-text/czech"]
+text-danish = ["text", "lantern-text/danish"]
+text-dutch = ["text", "lantern-text/dutch"]
+text-estonian = ["text", "lantern-text/estonian"]
+text-find = ["text", "lantern-text/find"]
+text-finnish = ["text", "lantern-text/finnish"]
+text-font-picker = ["text", "lantern-text/font-picker"]
+text-french = ["text", "lantern-text/french"]
+text-galician = ["text", "lantern-text/galician"]
+text-generator = ["text", "lantern-text/generator"]
+text-georgian = ["text", "lantern-text/georgian"]
+text-german = ["text", "lantern-text/german"]
+text-greek = ["text", "lantern-text/greek"]
+text-gujarati = ["text", "lantern-text/gujarati"]
+text-hindi = ["text", "lantern-text/hindi"]
+text-hungarian = ["text", "lantern-text/hungarian"]
+text-hyphen = ["text", "lantern-text/hyphen"]
+text-icelandic = ["text", "lantern-text/icelandic"]
+text-italian = ["text", "lantern-text/italian"]
+text-kannada = ["text", "lantern-text/kannada"]
+text-khmer = ["text", "lantern-text/khmer"]
+text-kurmanji = ["text", "lantern-text/kurmanji"]
+text-lao = ["text", "lantern-text/lao"]
+text-latin = ["text", "lantern-text/latin"]
+text-lithuanian = ["text", "lantern-text/lithuanian"]
+text-lstm = ["text", "lantern-text/lstm"]
+text-malayalam = ["text", "lantern-text/malayalam"]
+text-marathi = ["text", "lantern-text/marathi"]
+text-mongolian = ["text", "lantern-text/mongolian"]
+text-norwegian = ["text", "lantern-text/norwegian"]
+text-oriya = ["text", "lantern-text/oriya"]
+text-panjabi = ["text", "lantern-text/panjabi"]
+text-polish = ["text", "lantern-text/polish"]
+text-portuguese = ["text", "lantern-text/portuguese"]
+text-positioned = ["text", "lantern-text/positioned"]
+text-russian = ["text", "lantern-text/russian"]
+text-sanskrit = ["text", "lantern-text/sanskrit"]
+text-segment = ["text", "lantern-text/segment"]
+text-serbian = ["text", "lantern-text/serbian"]
+text-slovak-gpl = ["text", "lantern-text/slovak-gpl"]
+text-slovenian = ["text", "lantern-text/slovenian"]
+text-spanish = ["text", "lantern-text/spanish"]
+text-spell = ["text", "lantern-text/spell"]
+text-swedish = ["text", "lantern-text/swedish"]
+text-tamil = ["text", "lantern-text/tamil"]
+text-telugu = ["text", "lantern-text/telugu"]
+text-thai = ["text", "lantern-text/thai"]
+text-turkish = ["text", "lantern-text/turkish"]
+text-turkmen = ["text", "lantern-text/turkmen"]
+text-ukrainian = ["text", "lantern-text/ukrainian"]
+
+texture = ["dep:lantern-texture"]
+texture-dds = ["texture", "lantern-texture/dds"]
+texture-parallel = ["texture", "lantern-texture/parallel"]
+
+tga = ["dep:lantern-tga"]
+
+theme-editor = ["dep:lantern-theme-editor"]
+
+theme-store = ["dep:lantern-theme-store"]
+
+tiff = ["dep:lantern-tiff"]
+tiff-plain-rgba16 = ["tiff", "lantern-tiff/plain-rgba16"]
+
+time = ["dep:lantern-time"]
+
+timeline = ["dep:lantern-timeline", "keymap"]
+timeline-otio = ["timeline", "lantern-timeline/otio"]
+timeline-xml = ["timeline", "lantern-timeline/xml"]
+
+tracked = ["dep:lantern-tracked"]
+tracked-serde = ["tracked", "lantern-tracked/serde"]
+
+ui-app = ["ui", "lantern-ui/app"]
+ui-cloud = ["ui", "lantern-ui/cloud"]
+ui-color_fonts = ["ui", "lantern-ui/color_fonts"]
+ui-esign = ["ui", "lantern-ui/esign"]
+ui-share = ["ui", "lantern-ui/share"]
+ui-snapshot = ["ui", "lantern-ui/snapshot"]
+ui-system_fonts = ["ui", "lantern-ui/system_fonts"]
+ui-testing = ["ui", "lantern-ui/testing"]
+
+update = ["dep:lantern-update"] # native only: downloads and installs through getrandom without wasm support
+update-oci_migration = ["update", "lantern-update/oci_migration"]
+
+usd = ["dep:lantern-usd"]
+
+vcard = ["dep:lantern-vcard"]
+
+lantern-vector-format = ["dep:lantern-lantern-vector-format"]
+
+vectordrawable = ["dep:lantern-vectordrawable"]
+
+video = ["dep:lantern-video"]
+video-apv = ["video", "lantern-video/apv"]
+video-apv-decode = ["video", "lantern-video/apv-decode"]
+video-apv-encode = ["video", "lantern-video/apv-encode"]
+video-av1 = ["video", "lantern-video/av1"]
+video-av1-decode = ["video", "lantern-video/av1-decode"]
+video-av1-encode = ["video", "lantern-video/av1-encode"]
+video-av1-large-encode = ["video", "lantern-video/av1-large-encode"]
+video-dnx = ["video", "lantern-video/dnx"]
+video-ffv1 = ["video", "lantern-video/ffv1"]
+video-h264 = ["video", "lantern-video/h264"]
+video-h264-decode = ["video", "lantern-video/h264-decode"]
+video-h264-encode = ["video", "lantern-video/h264-encode"]
+video-hap = ["video", "lantern-video/hap"]
+video-hevc = ["video", "lantern-video/hevc"]
+video-hevc-decode = ["video", "lantern-video/hevc-decode"]
+video-hevc-encode = ["video", "lantern-video/hevc-encode"]
+video-mjpeg = ["video", "lantern-video/mjpeg"]
+video-mpeg2 = ["video", "lantern-video/mpeg2"]
+video-mpeg2-decode = ["video", "lantern-video/mpeg2-decode"]
+video-mpeg2-encode = ["video", "lantern-video/mpeg2-encode"]
+video-mpeg4 = ["video", "lantern-video/mpeg4"]
+video-mpeg4-encode = ["video", "lantern-video/mpeg4-encode"]
+video-prores = ["video", "lantern-video/prores"]
+video-screen-video = ["video", "lantern-video/screen-video"]
+video-threads = ["video", "lantern-video/threads"]
+video-vmd = ["video", "lantern-video/vmd"]
+video-vmd-decode = ["video", "lantern-video/vmd-decode"]
+video-vp8 = ["video", "lantern-video/vp8"]
+video-vp8-decode = ["video", "lantern-video/vp8-decode"]
+video-vp8-encode = ["video", "lantern-video/vp8-encode"]
+video-vp9 = ["video", "lantern-video/vp9"]
+video-vp9-decode = ["video", "lantern-video/vp9-decode"]
+video-vp9-encode = ["video", "lantern-video/vp9-encode"]
+
+wasm = ["dep:lantern-wasm"]
+
+web-api = ["dep:lantern-web-api"]
+
+web-host = ["dep:lantern-web-host"]
+
+webp = ["dep:lantern-webp"]
+webp-frames = ["webp", "lantern-webp/frames"]
+webp-vp8 = ["webp", "lantern-webp/vp8"]
+
+window = ["dep:lantern-window"]
+window-appkit = ["window", "lantern-window/appkit"]
+
+wordmodel = ["dep:lantern-wordmodel"]
+wordmodel-test-support = ["wordmodel", "lantern-wordmodel/test-support"]
+
+xcf = ["dep:lantern-xcf"]
+
+xfa = ["dep:lantern-xfa"]
+
+xfdf = ["dep:lantern-xfdf"]
+
+xfl = ["dep:lantern-xfl"]
+
+xls = ["dep:lantern-xls"]
+xls-test-support = ["xls", "lantern-xls/test-support"]
+
+xlsx = ["dep:lantern-xlsx"]
+xlsx-test-support = ["xlsx", "lantern-xlsx/test-support"]
+
+xml = ["dep:lantern-xml"]
+
+y4m = ["dep:lantern-y4m"]
+
+zip = ["dep:lantern-zip"]
+zip-lenient = ["zip", "lantern-zip/lenient"]
+zip-lenient-bzip2 = ["zip", "lantern-zip/lenient-bzip2"]
+zip-lenient-lzma = ["zip", "lantern-zip/lenient-lzma"]
+zip-lenient-zstd = ["zip", "lantern-zip/lenient-zstd"]
+zip-serde = ["zip", "lantern-zip/serde"]
+zip-test-support = ["zip", "lantern-zip/test-support"]

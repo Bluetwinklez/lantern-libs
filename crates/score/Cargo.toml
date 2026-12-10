@@ -1,0 +1,15 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-score"
+description = "Application-independent MusicXML and printable SVG score writers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+lantern-xml.workspace = true
+
+[lints]
+workspace = true

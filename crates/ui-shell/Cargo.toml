@@ -1,0 +1,66 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-ui-shell"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "The app shell and title bar of the lantern UI library, and its eframe entry point"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "lantern-ui-panels/suite"]
+default = []
+# `shell::app`: the eframe entry point.
+app = ["dep:eframe"]
+# `lantern_ui::testing`.
+testing = ["lantern-ui-panels/testing"]
+
+[dependencies]
+lantern-ui-panels = { workspace = true }
+lantern-behavior = { workspace = true }
+# `open::CAN_REVEAL`: whether the start screen offers Show in Folder.
+lantern-platform = { workspace = true }
+lantern-theme = { workspace = true }
+lantern-ui-macros = { workspace = true }
+egui = { workspace = true }
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "x11", "default_fonts"], optional = true }
+lantern-host = { workspace = true }
+# `ui`: `desktop::fits`, for `embed::before_ui`'s first fit.
+lantern-window = { workspace = true, features = ["ui"] }
+lantern-i18n = { workspace = true, features = ["collate"] }
+# The saved forms of `ScreenMode`, `RecentView` and `RecentSort`.
+serde = { workspace = true }
+# The caption button icons.
+lantern-svg = { workspace = true, features = ["draw"] }
+# `std::time::Instant` on native; the browser clock on wasm, where `Instant::now` panics.
+web-time = "1.1"
+
+# `embed::before_ui` takes the root window's handle (eframe's `Frame`).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+raw-window-handle = "0.6"
+
+# `AppSpec::new` installs `lantern_window::system::SystemWindows`, which reads AppKit without lantern-window's egui layer.
+[target.'cfg(target_os = "macos")'.dependencies]
+lantern-window = { workspace = true, features = ["appkit"] }
+
+[dev-dependencies]
+lantern-ui-shell = { path = ".", features = ["suite"] }
+lantern-behavior = { workspace = true }
+lantern-host = { workspace = true }
+lantern-theme = { workspace = true }
+lantern-ui-test-kit = { workspace = true, features = ["suite"] }
+lantern-window = { workspace = true }
+egui = { workspace = true }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

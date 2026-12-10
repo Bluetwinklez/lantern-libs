@@ -1,0 +1,48 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-color-ui"
+description = "Colour for Lantern apps: the colour picker, wells, swatch tables, ramps and the hex field."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# screen tests in tests/it.
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "lantern-ui/suite"]
+default = []
+# The colour widgets (`lantern_color_ui::ui`).
+ui = ["dep:lantern-behavior", "dep:lantern-keymap", "dep:lantern-ui", "dep:egui", "dep:lantern-settings", "dep:lantern-window", "lantern-platform/screen", "dep:serde_json"]
+# Screenshot and input tests of the widgets with egui_kittest (desktop only).
+screen-testing = ["ui", "lantern-ui/testing"]
+
+[dependencies]
+lantern-behavior = { workspace = true, optional = true }
+lantern-cms = { workspace = true }
+lantern-host = { workspace = true }
+lantern-i18n = { workspace = true }
+lantern-keymap = { workspace = true, optional = true }
+lantern-platform = { workspace = true }
+lantern-settings = { workspace = true, optional = true }
+lantern-theme = { workspace = true }
+lantern-ui = { workspace = true, optional = true }
+lantern-window = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+lantern-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+egui_kittest = { version = "0.37", features = ["wgpu"] }

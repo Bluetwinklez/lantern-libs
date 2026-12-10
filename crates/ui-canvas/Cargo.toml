@@ -1,0 +1,45 @@
+# Modified from upstream by Bluetwinklez (renamed for Lantern); see NOTICE.
+[package]
+name = "lantern-ui-canvas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "The canvas, its tools and controls, and the full-window dialogs of the lantern UI library"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "lantern-ui-panels/suite"]
+default = []
+# `lantern_ui::testing` with the canvas test helpers (`ToolFixture`, `tool_story`, `canvas_story`).
+testing = ["lantern-ui-panels/testing"]
+
+[dependencies]
+lantern-ui-panels = { workspace = true }
+lantern-behavior = { workspace = true }
+lantern-keymap = { workspace = true, features = ["egui"] }
+lantern-theme = { workspace = true }
+lantern-ui-macros = { workspace = true }
+egui = { workspace = true }
+lantern-i18n = { workspace = true, features = ["collate"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+lantern-ui-canvas = { path = ".", features = ["suite"] }
+lantern-behavior = { workspace = true }
+lantern-keymap = { workspace = true, features = ["egui"] }
+lantern-ui-test-kit = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false
