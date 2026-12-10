@@ -333,6 +333,8 @@ def rename_paths(tree):
     count = 0
     for path in paths:
         name = new_name(path.name)
+        if path.is_dir() and "src" in path.relative_to(tree).parts[:-1] and (path / "mod.rs").exists():
+            name = new_name(path.name + ".rs")[:-3]  # a module folder is named like its module
         if name != path.name:
             target = path.with_name(name)
             if target.exists():
