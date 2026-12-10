@@ -59,7 +59,7 @@ data or a locator) and tape mobs.
 Not represented: speed changes, video effects other than transitions, OMF picture and markers.
 
 Private tags, first written by Lantern Film and kept so existing files read back: AAF tagged values
-`Lantern Film Effect`, `Lantern Film Frame Size`, `Lantern Film Audio Sample Rate`; OMF properties
+`FilmCraft Effect`, `Lantern Film Frame Size`, `Lantern Film Audio Sample Rate`; OMF properties
 `Lantern Film:SCLP:ClipName`, `Lantern Film:EFFE:EffectID`.
 
 ## Hostile input

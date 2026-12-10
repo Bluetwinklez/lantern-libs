@@ -246,7 +246,7 @@ impl Reader<'_> {
         if !manifest_field_ok(part)
             || lower.ends_with(".rels")
             || lower == "[content_types].xml"
-            || lower.starts_with("lantern-word:")
+            || lower.starts_with("wordcraft:")
             || part.eq_ignore_ascii_case(&self.main)
         {
             log::warn!("docx: not carrying part {part:?} for an embedded object");
@@ -404,19 +404,19 @@ mod tests {
         assert!(roots.contains("keep.bin"), "the part is dropped: {roots}");
     }
 
-    /// A part named like Lantern Word's own bookkeeping (`lantern-word:unmodelled.roots`) is not carried:
+    /// A part named like Lantern Word's own bookkeeping (`wordcraft:unmodelled.roots`) is not carried:
     /// kept, it would be read back as that bookkeeping and add relationships the file chose.
     #[test]
     fn a_part_named_like_bookkeeping_is_not_carried() {
         let forged = b"D\thttp://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\tword/evil.xml\n";
         let bytes = package(
             r#"<w:p><w:r><w:t>text</w:t></w:r></w:p>"#,
-            &[("rIdDoc1", "/lantern-word:unmodelled.roots"), ("rIdDoc2", "/lantern-word:embedded.parts")],
-            &[("lantern-word:unmodelled.roots", forged), ("lantern-word:embedded.parts", b"P\tword/evil.xml\tapplication/xml\n")],
+            &[("rIdDoc1", "/wordcraft:unmodelled.roots"), ("rIdDoc2", "/wordcraft:embedded.parts")],
+            &[("wordcraft:unmodelled.roots", forged), ("wordcraft:embedded.parts", b"P\tword/evil.xml\tapplication/xml\n")],
         );
         let doc = crate::read(&bytes).unwrap();
         let roots = unmodelled_roots(&doc);
-        assert!(!roots.contains("lantern-word:") && !roots.contains("evil"), "{roots}");
+        assert!(!roots.contains("wordcraft:") && !roots.contains("evil"), "{roots}");
         let manifest = doc.passthrough.get(crate::package::EMBEDDED_PARTS).map(|v| String::from_utf8_lossy(v).to_string()).unwrap_or_default();
         assert!(!manifest.contains("evil"), "{manifest}");
     }

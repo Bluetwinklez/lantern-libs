@@ -122,8 +122,8 @@ fn assert_sources(bytes: &[u8]) {
 
 #[test]
 fn orphaned_native_mail_merge_bookkeeping_refuses_the_save() {
-    const ORIGINAL: &str = "lantern-word:settings.orig";
-    const RELATIONSHIPS: &str = "lantern-word:settings.mailMerge.rels";
+    const ORIGINAL: &str = "wordcraft:settings.orig";
+    const RELATIONSHIPS: &str = "wordcraft:settings.mailMerge.rels";
     let source = fixture(&merge(), &source_rels());
     let imported = lantern_docx::read(&source).unwrap();
     assert!(imported.passthrough.contains_key(RELATIONSHIPS));
